@@ -135,6 +135,9 @@ textarea{width:100%;max-width:720px;min-height:130px;background:var(--bg2);borde
 .flash h3{font:600 28px "Space Grotesk";margin:0}
 .flash p{color:#c3c8d8;margin:0}
 .dlg .acts{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.qo{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#141826;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.qo:hover:not([disabled]){border-color:var(--cyan)}.qo[disabled]{cursor:default}
+.qo.ok{border-color:var(--done);color:var(--done)}.qo.no{border-color:var(--rose);color:var(--rose)}
 .boxes{display:flex;gap:6px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .boxes span{font:500 11px "JetBrains Mono";color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
 .note{font-size:12px;color:var(--mute);margin-top:22px}
@@ -228,9 +231,9 @@ aside nav.mob{display:none}
   <section class="page" id="v-professores"><div class="wrap"><h1>Professores</h1><p class="sub">Quem ensina inglês em português para brasileiros e aparece nas aulas desta galáxia. Clique numa aula para assistir sem sair da página.</p><div id="clist"></div></div></section>
   <section class="page" id="v-trilha"><div class="wrap"><h1>Trilha</h1><p class="sub">As sete fases do método. Marque cada aula como a fazer, cursando ou concluída — os planetas mudam de cor.</p><div id="tlist"></div></div></section>
   <section class="page" id="v-diario"><div class="wrap"><h1>Diário</h1><p class="sub">Escreva em inglês o que estudou hoje: três frases já são treino de produção. Fica salvo só neste navegador.</p><textarea id="dtext" placeholder="Today I learned…"></textarea><div style="margin:10px 0 8px"><button class="btn" id="dsave">Salvar entrada</button></div><div id="dlist"></div></div></section>
-  <section class="page" id="v-ajustes"><div class="wrap"><h1>Ajustes</h1><p class="sub">Progresso, vídeos assistidos, baralho e diário ficam no armazenamento local deste navegador.</p>
+  <section class="page" id="v-ajustes"><div class="wrap"><h1>Ajustes</h1><p class="sub">Progresso, vídeos assistidos, notas dos testes, baralho e diário ficam no armazenamento local deste navegador.</p>
    <h2>Animação</h2><button class="btn gh" id="anim">Pausar órbitas</button>
-   <h2>Zerar dados</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn warn" data-reset="st">Zerar progresso da trilha</button><button class="btn warn" data-reset="wt">Zerar vídeos assistidos</button><button class="btn warn" data-reset="dk">Zerar baralho de revisão</button><button class="btn warn" data-reset="di">Apagar diário</button></div><p class="note" id="rmsg"></p></div></section>
+   <h2>Zerar dados</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn warn" data-reset="st">Zerar progresso da trilha</button><button class="btn warn" data-reset="wt">Zerar vídeos assistidos</button><button class="btn warn" data-reset="dk">Zerar baralho de revisão</button><button class="btn warn" data-reset="qz">Zerar notas dos testes</button><button class="btn warn" data-reset="di">Apagar diário</button></div><p class="note" id="rmsg"></p></div></section>
  </main>
 </div>
 <div id="panel" role="dialog" aria-label="Detalhes"></div>
@@ -289,16 +292,16 @@ T("th","F2","O som do TH","think · this","Dois sons que não existem em portugu
 T("schwa","F2","Schwa /ə/","a vogal neutra","O som mais comum do inglês: um “uh” curto e relaxado nas sílabas fracas.","Em about, banana e teacher as vogais átonas viram /ə/; é por isso que nativos parecem “engolir” sílabas.","Marque a sílaba forte de 10 palavras e reduza as outras a um “uh” curto.",[["dz_6TSyzEU0","carina","Pronúncia do inglês: vogal schwa","4:53"],["kNKCOm74pZg","small","Schwa: o som mais comum do inglês","12:03"]]);
 T("rt","F2","R e T americanos","flap T · R retroflexo","O R americano não vibra, e o T entre vogais vira um toque rápido (water → “wader”).","São dois dos ajustes que mais aproximam sua fala do inglês americano.","Repita water, better, car, park, a lot of em voz alta.",[["o9YAakiCi3k","carina","5 truques para nunca mais errar a pronúncia do inglês","10:47"],["VVc_WRk6lXo","carina","Pronúncia do T com som de R no inglês americano (flap T)","8:17"]]);
 T("cumprimentos","F3","Cumprimentos e apresentação","greetings","Hi, How are you?, Nice to meet you, I'm from Brasília…","São frases prontas, aprendidas inteiras; servem desde o primeiro dia.","Grave uma apresentação de 30 segundos e regrave toda semana.",[["jvuy4fvlsa8","winner","Como falar o básico em inglês — aula interativa #01 (cumprimentos)","10:41"],["vtRZNKPYme0","elza","Como se apresentar em inglês","10:27"]]);
-T("numeros","F3","Números","numbers","De one a one billion, incluindo idades, preços e telefones.","Atenção a thirteen × thirty: a sílaba forte muda (thirTEEN × THIRty).","Leia em voz alta preços e placas que você vê na rua.",[["IOE_-t4AKv8","carina","Números em inglês (do 1 ao bilhão)","15:52"],["TuNUCGYFohw","kenny","Números em inglês — Aula 08","21:09"]]);
+T("numeros","F3","Números","numbers","De one a one billion, incluindo idades, preços e telefones.","Atenção a thirteen × thirty: a sílaba forte muda (thirTEEN × THIRty).","Leia em voz alta preços e placas que você vê na rua.",[["IOE_-t4AKv8","carina","Números em inglês (do 1 ao bilhão)","15:52"],["hgw85291t78","elza","O segredo para aprender os números em inglês","10:49"]]);
 T("cem","F3","As 100 palavras mais usadas","core 100","As palavras que formam a base de quase toda frase: the, be, to, of, have, it, for…","São quase todas palavras de função: curtas, frequentes e muitas vezes pronunciadas de forma reduzida.","Coloque no baralho as frases-exemplo, não as palavras soltas.",[["aQsj73wvxho","carina","As 100 palavras mais usadas em inglês (com exemplos!)","18:46"],["XVUA2dhP4tY","elza","As 100 palavras em inglês mais importantes para iniciantes","21:50"]]);
 T("cognatos","F3","Cognatos","palavras parecidas","Palavras de origem comum e mesmo sentido: important, information, hospital.","Dão um vocabulário enorme de graça — mas a sílaba forte e a pronúncia costumam mudar.","Ao achar um cognato, confira a pronúncia antes de usar.",[["fKJ0XWli4cQ","allie","50 palavras em inglês parecidas com o português","10:55"]]);
 T("falsos","F3","Falsos cognatos","false friends","Parecem português mas significam outra coisa: pretend (fingir), push (empurrar), actually (na verdade).","O cérebro transfere o sentido automaticamente; só exposição repetida corrige.","Uma frase-exemplo para cada falso amigo, revisada no baralho.",[["8O_9NK3iUJ0","carina","Falsos cognatos em inglês","5:36"],["Tz5WW3xPzqY","elza","False friends: os falsos cognatos do inglês","9:10"]]);
-T("tobe","F4","Verbo to be","am · is · are","O verbo ser/estar: I am, you are, she is.","Na fala quase sempre contraído (I'm, you're, she's); perguntas invertem a ordem: Are you ready?","Descreva 5 pessoas que você conhece em frases curtas e contraídas.",[["bSeZlT7Og8I","carina","Aprenda o verbo to be! — Aula 01","11:52"],["zTWQJi_-tzQ","kenny","O verbo to be de uma vez por todas — Aula 16","4:33"]]);
+T("tobe","F4","Verbo to be","am · is · are","O verbo ser/estar: I am, you are, she is.","Na fala quase sempre contraído (I'm, you're, she's); perguntas invertem a ordem: Are you ready?","Descreva 5 pessoas que você conhece em frases curtas e contraídas.",[["bSeZlT7Og8I","carina","Aprenda o verbo to be! — Aula 01","11:52"],["yFj4O4SBFZM","elza","Aprenda o verb to be de uma vez","14:37"]]);
 T("pronomes","F4","Pronomes","I · me · my","Quem faz (I), quem recebe (me) e de quem é (my).","Em inglês o sujeito quase nunca some: “It's raining”, nunca só “Is raining”.","Troque o sujeito de 10 frases e ajuste me/my/mine.",[["8x4-yfS8GYs","carina","Pronomes em inglês: I, me, my, they, we, us, our…","7:24"],["MNJh22pv1m8","mairo","Pronomes em inglês: aprenda de vez","13:46"]]);
 T("presente","F4","Presente simples","simple present","Hábitos, rotinas e fatos: I work, she works.","A 3ª pessoa do singular ganha -s; negativas e perguntas usam do/does.","Conte sua rotina em 8 frases; depois a de outra pessoa (he/she).",[["a0naQW3g7AY","carina","Present simple (do/does) — Aula 03","13:37"],["AE3cwqdqXBc","elza","Simple present: o tempo verbal mais utilizado","16:41"]]);
-T("perguntas","F4","Fazer perguntas","do · does · wh-","O inglês monta perguntas com um auxiliar antes do sujeito: Do you…? Where does she…?","Perguntar só pela entonação (“You like coffee?”) soa informal demais como padrão.","Transforme 10 afirmações em perguntas com what, where, when, why e how.",[["leLWn_9hdSk","kenny","Como fazer perguntas em inglês — Aula 09","13:48"],["xk5D3Wqjppw","lilian","Como usar do e does em inglês?","4:41"]]);
-T("thereis","F4","There is / there are","haver, ter","O jeito inglês de dizer “tem” no sentido de existir: There is a bank near here.","Nunca use have para isso: “Have a bank here” é um erro típico de brasileiros.","Descreva seu quarto com 6 frases usando there is e there are.",[["dofUNXVzV_c","kenny","There is e there are — Aula 28","3:22"],["BKEt1xrDmg0","minuto","Como usar there is e there are","3:03"]]);
-T("artigos","F4","Artigos a / an / the","articles","A/an para algo não específico; the para algo específico; muitas vezes nenhum.","An antes de som vocálico (an hour). Generalizações não levam the: Dogs are loyal.","Apague os artigos de um parágrafo e tente repô-los.",[["viL0pUYQnmM","elza","Quando e como usar a, an ou the","20:01"],["e4ZSHQFlxNI","kenny","Quando usar a ou an — Aula 53","5:48"]]);
+T("perguntas","F4","Fazer perguntas","do · does · wh-","O inglês monta perguntas com um auxiliar antes do sujeito: Do you…? Where does she…?","Perguntar só pela entonação (“You like coffee?”) soa informal demais como padrão.","Transforme 10 afirmações em perguntas com what, where, when, why e how.",[["tgrJRsWPt2s","small","Como montar perguntas em inglês","8:55"],["xk5D3Wqjppw","lilian","Como usar do e does em inglês?","4:41"]]);
+T("thereis","F4","There is / there are","haver, ter","O jeito inglês de dizer “tem” no sentido de existir: There is a bank near here.","Nunca use have para isso: “Have a bank here” é um erro típico de brasileiros.","Descreva seu quarto com 6 frases usando there is e there are.",[["fzfU5fA0fcU","elza","Verbo haver em inglês: there is e there are","8:52"],["BKEt1xrDmg0","minuto","Como usar there is e there are","3:03"]]);
+T("artigos","F4","Artigos a / an / the","articles","A/an para algo não específico; the para algo específico; muitas vezes nenhum.","An antes de som vocálico (an hour). Generalizações não levam the: Dogs are loyal.","Apague os artigos de um parágrafo e tente repô-los.",[["viL0pUYQnmM","elza","Quando e como usar a, an ou the","20:01"],["gZL9Clyyi6A","camile","Como usar a / an × the","15:44"]]);
 T("can","F4","Can e outros modais","can · could · should","Verbos de habilidade, permissão e conselho: I can swim, You should rest.","Não levam -s nem to: She can drive (nunca “cans” ou “can to”).","Escreva 5 coisas que você sabe e 5 que não sabe fazer.",[["cjtbK8Ax-q8","small","Modal verbs: o que são e como usar","11:40"],["EmlO3kzFPis","camile","Can × could: quando usar cada um","13:57"]]);
 T("dialogos","F5","Diálogos básicos","listening iniciante","Conversas lentas sobre temas do dia a dia, feitas para quem está começando.","É o input compreensível ideal da fase inicial: vocabulário controlado e repetido.","Assista ao mesmo diálogo 3 vezes na semana: com legenda, sem legenda e repetindo junto.",[["gSDLPl12140","carina","15 minutos de diálogo básico em inglês","15:00"],["CUS-z-YPMQg","carina","25 minutos de conversação básica para praticar","25:14"]]);
 T("conversafacil","F5","Conversa fácil 100% em inglês","easy English","Conversas inteiras em inglês, lentas e claras, sem tradução.","O passo seguinte aos diálogos: você treina entender sem apoio do português.","Ouça no caminho do trabalho e anote 3 frases para o baralho.",[["x9qPcuxUynQ","carina","20 minutos de conversação fácil em inglês (100% em inglês)","20:21"],["qRuk-CCmjDY","abelhinha","Falando sobre o meu dia — inglês fácil A1–A2","37:57"]]);
@@ -309,7 +312,7 @@ T("shadowing","F6","Shadowing","fala em sombra","Repetir um áudio quase ao mesm
 T("chunks","F6","Chunks","blocos de frase","Frases prontas aprendidas inteiras: “Can I have…?”, “I'm looking for…”, “It depends”.","Evitam montar frase palavra por palavra (traduzindo do português) e dão fluência cedo.","Separe 5 chunks por semana e use cada um em 3 frases sobre a sua vida.",[["NTFnLs007oA","elza","O verdadeiro segredo da fluência: pense em chunks","5:58"]]);
 T("pensar","F6","Pensar em inglês","narrar o dia","Narrar mentalmente o que você faz, com as palavras que já sabe.","Tira o passo de tradução e mostra exatamente quais palavras faltam.","Narre em voz baixa 5 minutos da sua rotina; anote as palavras que faltaram.",[["h-9b8lilKvk","lilian","Como pensar em inglês","5:45"],["jsnwuryWsUY","camile","Como pensar em inglês? Passo a passo","13:27"]]);
 T("ia","F6","Conversar com IA","prática de conversação","Usar um assistente de voz como parceiro de conversa e corretor.","Dá prática de fala ilimitada e correção na hora, sem vergonha de errar.","Peça: “Talk to me in simple English (A1) and correct my mistakes at the end”.",[["H_nisue5VUw","carina","Testando o ChatGPT e o Gemini para conversação em inglês","15:49"],["VZdyRmBN36c","thiago","Como treinar conversação em inglês com IA de graça","8:03"]]);
-T("passado","F7","Passado simples","simple past","Ações terminadas: I worked, she went, did you see?","Regulares ganham -ed; os verbos mais usados são irregulares (go → went).","Conte o seu dia de ontem em 1 minuto, todo dia.",[["AeoBqp50-04","elza","Aprenda tudo sobre o simple past da forma fácil","12:55"],["VRqweGlV4IM","kenny","Tudo sobre o passado em inglês — Aula 45","12:31"]]);
+T("passado","F7","Passado simples","simple past","Ações terminadas: I worked, she went, did you see?","Regulares ganham -ed; os verbos mais usados são irregulares (go → went).","Conte o seu dia de ontem em 1 minuto, todo dia.",[["AeoBqp50-04","elza","Aprenda tudo sobre o simple past da forma fácil","12:55"],["tiCaJ3uzgiE","carina","Simple past: falar sobre o passado (did) — Aula 06","15:46"]]);
 T("erros","F7","Erros comuns de brasileiros","typical mistakes","“I have 30 years”, “People is”, “Have a bank here”…","São transferências diretas do português; reconhecê-las corta metade dos erros.","Escolha um erro por semana e caçe-o no Diário e nas conversas com IA.",[["FYRIWKvYihU","carina","Os 9 erros de inglês mais comuns entre os brasileiros","11:10"],["d2ep5BdfkJ8","lilian","Top erros mais comuns de brasileiros falando inglês","6:05"]]);
 
 /* ---------- Aulas (planetas) ---------- */
@@ -331,10 +334,99 @@ const SB=[
 ].map(([id,lv,n,d,t])=>({id,lv,n,d,t}));
 const SBI={};SB.forEach(s=>{SBI[s.id]=s;s.t.forEach(t=>TM[t].sb=s.id);s.cr=[...new Set(s.t.flatMap(t=>TM[t].v.map(y=>VD[y].c)))]});
 const TML=Object.values(TM),VDL=Object.values(VD);
+
+/* ---------- Testes de múltipla escolha (um por aula) ----------
+   Cada questão: [pergunta, [resposta certa, errada, errada, errada], explicação]. As opções são embaralhadas na tela. */
+const QZ={
+ comoaprender:[
+  ["Segundo a hipótese do input de Krashen, como adquirimos uma língua?",["Entendendo mensagens em conteúdo compreensível","Decorando listas de regras gramaticais","Traduzindo palavra por palavra","Ouvindo bastante conteúdo que não entendemos"],"A aquisição vem de entender mensagens; regras decoradas ajudam pouco a falar."],
+  ["Quanto de um conteúdo você deve entender para ele ser um bom input?",["Uns 80–90%","Menos de 30%","Exatamente metade","100%, sem nenhuma palavra nova"],"Quase tudo compreensível, com um pouco acima do seu nível (i+1)."],
+  ["O que diz a regra 80/20 do vocabulário?",["Poucas palavras muito frequentes cobrem a maior parte do que se fala","É preciso saber 80 mil palavras para falar","80% das palavras do inglês vêm do latim","Deve-se estudar 80 minutos e descansar 20"],"Um grupo pequeno de palavras aparece em quase toda frase."],
+  ["Qual destas é uma boa fonte de input para quem está começando?",["Vídeos para aprendizes com legenda em inglês","Telejornal britânico em velocidade normal sem legenda","Um livro técnico de direito em inglês","Um podcast avançado de filosofia"],"Conteúdo feito para aprendizes é compreensível desde cedo."],
+  ["Por que começar pelas palavras de alta frequência?",["Aparecem em quase toda frase e rendem mais por hora de estudo","São as mais difíceis do idioma","São as únicas cobradas em exames","Não têm nenhuma pronúncia irregular"],"Cada palavra frequente aprendida já aparece em todo o input."]],
+ montarrotina:[
+  ["Quais são as etapas do ciclo diário do método?",["Ouvir, revisar, falar e ajustar","Ler, copiar, traduzir e decorar","Só assistir séries","Gramática, prova e correção"],"É o núcleo da galáxia: ouvir · revisar · falar · ajustar."],
+  ["O que é repetição espaçada?",["Revisar cada item pouco antes de esquecê-lo, em intervalos cada vez maiores","Revisar tudo, todo dia, do mesmo jeito","Estudar só no fim de semana","Repetir a mesma palavra 100 vezes seguidas"],"Os intervalos crescem a cada acerto, o que economiza tempo de revisão."],
+  ["No baralho desta galáxia (método de Leitner), o que acontece quando você erra um cartão?",["Ele volta para a caixa 1","Ele sobe uma caixa","Ele é apagado do baralho","Nada muda"],"Errou, recomeça: o cartão volta para a caixa 1 e reaparece logo."],
+  ["Qual programa é o mais conhecido para repetição espaçada?",["Anki","Excel","Photoshop","Zoom"],"O Anki agenda as revisões automaticamente."],
+  ["Por que estudar um pouco todo dia é melhor do que muitas horas uma vez por semana?",["O cérebro consolida a memória entre as sessões","Porque o inglês muda toda semana","Porque estudar muito de uma vez é proibido","Não faz diferença nenhuma"],"Sessões curtas e frequentes aproveitam a consolidação entre os dias."]],
+ letras:[
+  ["Como soa o nome da letra E em inglês?",["/iː/, como um “i” longo","/e/, como “é”","/aɪ/, como “ai”","/eɪ/, como “ei”"],"Os nomes das vogais “trocam de lugar”: E soa como o nosso I."],
+  ["E o nome da letra I?",["/aɪ/, como “ai”","/iː/, como “i”","/eɪ/, como “ei”","/ɛ/, como “é”"],"I se chama “ai” — como em “I”, eu."],
+  ["Qual par se diferencia pela vogal curta × longa?",["ship × sheep","dog × dogs","cat × cats","big × bigger"],"ship /ɪ/ (curta) × sheep /iː/ (longa)."],
+  ["Ao soletrar “GABI”, como soa a letra G?",["/dʒiː/, como “dji”","/ɡeɪ/, como “guei”","/ʒe/, como “jê”","/ɡiː/, como “gui”"],"G = “dji”, J = “djei” — uma troca clássica dos brasileiros."],
+  ["Por que é importante não confundir ship com sheep?",["Muda o sentido: navio × ovelha","Não importa, são sinônimos","Só muda a escrita, o som é igual","Só faz diferença no inglês britânico"],"A duração da vogal muda a palavra."]],
+ sonsdificeis:[
+  ["Como se produz o som do TH?",["Com a ponta da língua entre os dentes da frente, deixando o ar passar","Com os lábios fechados, como um M","Na garganta, como o R carioca","Exatamente igual ao F do português"],"Língua entre os dentes: /θ/ em think e /ð/ em this."],
+  ["Em qual palavra o TH é sonoro (com voz), /ð/?",["this","think","three","thank"],"this, that, the, mother têm /ð/; think, three, thank têm /θ/."],
+  ["O que é o schwa /ə/?",["Uma vogal neutra e curta das sílabas fracas","Uma consoante muda","O som do R americano","Uma vogal longa e sempre tônica"],"É o som mais comum do inglês: o “uh” de about e banana."],
+  ["No inglês americano, como soa o T de “water”?",["Como um toque rápido, parecido com o R de “caro”","Como um T forte e explodido","Como um “tch”","Como um H aspirado"],"T entre vogais vira o flap: “wader”."],
+  ["Como é o R americano?",["Não vibra: a língua se curva para trás sem tocar o céu da boca","Vibra várias vezes, como o R espanhol","É igual ao R de “rato”, com som de H","Nunca é pronunciado"],"É o R retroflexo, parecido com o R “caipira”."]],
+ primeirocontato:[
+  ["Alguém diz “Nice to meet you”. Qual é a resposta mais natural?",["Nice to meet you too.","I'm fine, thanks.","Goodbye!","Yes, I am."],"Devolve-se o cumprimento com “too”."],
+  ["Como se diz “Eu sou de Brasília”?",["I'm from Brasília.","I have from Brasília.","I am of Brasília.","I from Brasília."],"Origem: to be + from."],
+  ["Como diferenciar thirteen (13) de thirty (30) ao ouvir?",["Em thirteen a sílaba forte é a última (thir-TEEN); em thirty, a primeira (THIR-ty)","Não existe diferença de som","thirty termina em -teen","Pelo som do TH no começo"],"A tonicidade muda: -TEEN forte nos números de 13 a 19."],
+  ["Como se diz 21 em inglês?",["twenty-one","twelve-one","two-one","twenty and one"],"Dezenas + unidade com hífen: twenty-one, thirty-five…"],
+  ["Qual é uma boa resposta para “How are you?”",["I'm good, thanks. And you?","I'm 25 years.","My name is Ana.","Nice to meet you."],"Responda como está e devolva a pergunta."]],
+ palavrasouro:[
+  ["O que significa “pretend”?",["Fingir","Pretender","Prender","Prometer"],"Falso cognato: “pretender” é intend ou plan."],
+  ["O que significa “actually”?",["Na verdade","Atualmente","Exatamente","Rapidamente"],"Falso cognato: “atualmente” é currently ou nowadays."],
+  ["Numa porta está escrito “PUSH”. O que fazer?",["Empurrar","Puxar","Fechar com chave","Não entrar"],"push = empurrar; pull = puxar."],
+  ["Qual destas é um cognato verdadeiro (mesmo sentido do português)?",["hospital","pretend","library","push"],"hospital = hospital; library é biblioteca, não livraria."],
+  ["Qual destas palavras está entre as mais usadas do inglês?",["the","umbrella","mountain","elephant"],"the, be, to, of, and… formam a base de quase toda frase."]],
+ quemequem:[
+  ["Complete: She ___ a teacher.",["is","are","am","be"],"he/she/it → is."],
+  ["Qual é a forma contraída de “I am”?",["I'm","Im'","I'am","Ia'm"],"Na fala, quase sempre contraído: I'm."],
+  ["Como transformar “You are tired” em pergunta?",["Are you tired?","Do you are tired?","Is you tired?","Are tired you?"],"Com to be, basta inverter: verbo antes do sujeito."],
+  ["Como dizer “Está chovendo”?",["It's raining.","Is raining.","Raining is.","He's raining."],"Em inglês o sujeito não some: usa-se it."],
+  ["Complete (o livro é meu): This is ___ book.",["my","me","I","mine"],"my antes do substantivo; mine fica sozinho (The book is mine)."]],
+ diaadia:[
+  ["Complete: He ___ in a bank.",["works","work","working","is work"],"3ª pessoa do singular no presente simples ganha -s."],
+  ["Qual é a negativa correta de “She likes coffee”?",["She doesn't like coffee.","She don't like coffee.","She doesn't likes coffee.","She not like coffee."],"doesn't já carrega o -s; o verbo volta à forma base."],
+  ["Qual pergunta está correta?",["Where do you live?","Where you live?","Where does you live?","Where you do live?"],"Wh- + auxiliar + sujeito + verbo."],
+  ["Complete: ___ your brother play soccer?",["Does","Do","Is","Are"],"your brother = he → does."],
+  ["Para que serve o presente simples?",["Hábitos, rotinas e fatos","Ações acontecendo neste exato momento","Ações terminadas no passado","Somente planos para amanhã"],"I work every day; water boils at 100 °C."]],
+ descrever:[
+  ["Como se diz “Tem um banco perto daqui”?",["There is a bank near here.","Have a bank near here.","It has a bank near here.","There are a bank near here."],"Existir = there is/are; nunca have."],
+  ["Complete: There ___ two cats in the garden.",["are","is","be","has"],"Plural → there are."],
+  ["Qual está correto?",["an hour","a hour","an car","a apple"],"an antes de som de vogal: o H de hour é mudo."],
+  ["Qual está correto?",["She can swim.","She cans swim.","She can to swim.","She can swims."],"Modais não levam -s nem to, e o verbo fica na forma base."],
+  ["Qual verbo se usa para dar conselho (“Você deveria descansar”)?",["should","can","did","are"],"You should rest."]],
+ ouvir:[
+  ["Qual é a melhor forma de usar diálogos para iniciantes?",["Ouvir várias vezes até entender quase tudo","Ouvir uma vez e passar para o próximo","Ler só a tradução em português","Ouvir em velocidade 2x desde o início"],"Repetir o mesmo áudio transforma-o em input compreensível."],
+  ["No diálogo, “Can I have a coffee, please?” — o que a pessoa quer?",["Pedir um café","Vender um café","Saber o preço do café","Recusar um café"],"Can I have…? é o jeito educado de pedir algo."],
+  ["“How much is it?” pergunta sobre…",["o preço","quantas pessoas há","a hora","a distância"],"How much = quanto (custa)."],
+  ["Qual é o passo seguinte depois dos diálogos com tradução?",["Conversas inteiras em inglês, lentas e claras","Filmes sem legenda em velocidade nativa","Voltar só para a gramática","Parar de ouvir e só ler"],"Conversa fácil 100% em inglês é o próximo degrau de input."],
+  ["“Sorry, could you repeat that?” serve para…",["Pedir que a pessoa repita","Pedir desculpas por um erro grave","Encerrar a conversa","Agradecer"],"Frase de sobrevivência para quando você não entendeu."]],
+ assistirler:[
+  ["Com que legenda assistir séries para aprender inglês?",["Legenda em inglês","Legenda em português","Sem som, só com legenda","Legenda em espanhol"],"Legenda em inglês liga o som à escrita."],
+  ["Por que ler ouvindo o áudio ao mesmo tempo ajuda?",["Liga a escrita ao som e consolida o vocabulário","Deixa a leitura mais lenta de propósito","Evita aprender pronúncia","Substitui a revisão do baralho"],"Leitura com áudio é input duplo: olho e ouvido."],
+  ["Que tipo de texto ler no começo?",["Textos fáceis, em que você entende quase tudo","Artigos científicos","Contratos jurídicos","Poesia antiga"],"Muito texto fácil rende mais do que pouco texto difícil."],
+  ["Como aproveitar uma música que você gosta?",["Ouvir de novo acompanhando a letra e cantar junto","Traduzir uma vez e esquecer","Ouvir só a melodia, sem prestar atenção à letra","Evitar músicas: não ensinam nada"],"A repetição natural da música fixa frases e ritmo."],
+  ["Se a série está difícil demais (você entende menos da metade), o que fazer?",["Trocar por algo mais fácil ou rever episódios que você já conhece","Continuar sem entender nada","Desistir do inglês","Usar legenda em português para sempre"],"O input só funciona se for compreensível."]],
+ falarcedo:[
+  ["O que é shadowing?",["Repetir um áudio quase ao mesmo tempo, imitando ritmo e entonação","Ler em silêncio, sem áudio","Traduzir o áudio para o português","Escrever o que ouviu"],"Treina boca e ouvido juntos."],
+  ["Qual áudio é melhor para começar o shadowing?",["Curto, claro e que você entende","Um filme de ação inteiro","Um áudio rápido sem transcrição","Um rap bem rápido"],"Comece curto e compreensível; aumente aos poucos."],
+  ["O que são chunks?",["Blocos de frase aprendidos inteiros, como “I'm looking for…”","Palavras soltas do dicionário","Regras de gramática","Sons isolados do alfabeto"],"Frases prontas que você usa sem montar peça por peça."],
+  ["Qual destes é um chunk útil para pedir algo?",["Can I have…?","Have I can…?","I can to have…","Can have I…?"],"Can I have a water, please?"],
+  ["Por que aprender chunks?",["Evitam montar a frase palavra por palavra e deixam a fala mais rápida","Substituem todo o vocabulário","Só servem para provas","Eliminam a necessidade de pronúncia"],"Blocos prontos = fala mais fluida e natural."]],
+ conversar:[
+  ["O que é “pensar em inglês” no método?",["Narrar mentalmente o que você faz com as palavras que já sabe","Traduzir tudo do português na cabeça","Sonhar em inglês","Decorar o dicionário"],"Tira o passo de tradução e mostra o que falta aprender."],
+  ["Narrando o dia, “I'm making coffee” significa…",["Estou fazendo café","Eu fiz café","Vou fazer café amanhã","Eu gosto de café"],"am/is/are + -ing = ação acontecendo agora."],
+  ["Qual é a vantagem de conversar com uma IA?",["Prática de fala ilimitada e correções na hora","Substitui todo o resto do estudo","Ensina sem você precisar falar","Dá um certificado oficial"],"Um parceiro de conversa sempre disponível."],
+  ["Narrando, você percebe que não sabe uma palavra. O que fazer?",["Anotar e procurar depois; ela vira item de revisão","Parar de narrar","Inventar uma palavra","Voltar para o português para sempre"],"As lacunas mostram exatamente o que estudar."],
+  ["Para pedir que a IA corrija você, uma boa frase é…",["Please correct my mistakes.","Please make my mistakes.","Correct me mistakes please.","Do my mistakes."],"correct = corrigir; mistakes = erros."]],
+ corrigir:[
+  ["Qual é o passado de “go”?",["went","goed","gone","goes"],"go é irregular: go → went → gone."],
+  ["Qual pergunta no passado está correta?",["Did you see the movie?","Did you saw the movie?","Do you saw the movie?","Saw you the movie?"],"did já marca o passado; o verbo volta à forma base."],
+  ["Como dizer “Eu tenho 30 anos”?",["I'm 30 years old.","I have 30 years.","I have 30 years old.","I'm with 30 years."],"Idade usa to be, não have."],
+  ["Qual está correto?",["People are happy.","People is happy.","Peoples is happy.","People happy."],"people é plural → are."],
+  ["Complete: Yesterday I ___ (work) until 6 p.m.",["worked","work","works","working"],"Regulares no passado ganham -ed."]]
+};
 TML.forEach(t=>t.cr=[...new Set(t.v.map(y=>VD[y].c))]);
 
 /* ---------- Estado ---------- */
-let ST=load("gi2-status",{}),DK=load("gi2-deck",{}),DI=load("gi2-diary",[]),WT=load("gi2-watched",{});
+let ST=load("gi2-status",{}),DK=load("gi2-deck",{}),DI=load("gi2-diary",[]),WT=load("gi2-watched",{}),QS=load("gi2-quiz",{});
 const stOf=id=>ST[id]||"todo";
 const DAY=864e5,INT=[0,1,3,7,14];
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
@@ -384,8 +476,8 @@ document.addEventListener("click",e=>{
 
 /* ---------- Player na própria página ---------- */
 const PL=$("#player");let pid=null;
-/* vídeos cujo autor desativou a incorporação (checado via oEmbed em 01/12/2026) */
-const NOEMB=new Set(["TuNUCGYFohw","VRqweGlV4IM","dofUNXVzV_c","e4ZSHQFlxNI","leLWn_9hdSk","zTWQJi_-tzQ"]);
+/* vídeos cujo autor desativou a incorporação (lista vazia: os 6 bloqueados foram trocados em 01/12/2026) */
+const NOEMB=new Set([]);
 function play(y){
  const v=VD[y];if(!v)return;pid=y;
  const ext=location.protocol==="file:"||NOEMB.has(y),wu="https://www.youtube.com/watch?v="+encodeURIComponent(y);
@@ -418,6 +510,7 @@ function panelSub(s){
  return`<div class="top"><span class="mono" style="font-size:11px;color:var(--mute)">AULA · ${s.lv} ${esc(l.n.toUpperCase())} · ${esc(l.w.toUpperCase())}</span><button data-x>Fechar ✕</button></div>
  <h2>${esc(s.n)}</h2><div class="aka">${esc(s.d)} · ${w}/${vids.length} vídeos assistidos</div>
  <div class="seg" data-sub="${s.id}">${[["todo","A fazer"],["doing","Cursando"],["done","Concluída"]].map(([k,n])=>`<button data-s="${k}" class="${st===k?"on":""}">${n}</button>`).join("")}</div>
+ <div class="box op"><div class="t">TESTE DA AULA · ${QZ[s.id].length} QUESTÕES</div><p style="margin:6px 0 10px;color:var(--mute);font-size:14px">${QS[s.id]?`Sua melhor nota: <b style="color:${QS[s.id].b>=4?"var(--done)":"var(--amber)"}">${QS[s.id].b}/${QZ[s.id].length}</b> · última: ${QS[s.id].l}/${QZ[s.id].length}`:"Múltipla escolha sobre os termos desta aula. Acerte 4 de 5 para concluir."}</p><button class="btn" data-quiz="${s.id}">${QS[s.id]?"Refazer o teste":"Fazer o teste"}</button></div>
  <h4>TERMOS (${s.t.length})</h4>${s.t.map(id=>`<button class="pill" data-open="t:${id}"><i></i>${esc(TM[id].n)}</button>`).join("")}
  <div class="box op"><div class="t">VIDEOAULAS DESTA AULA</div>${vids.map(vidRow).join("")}</div>
  <div style="margin-top:12px"><button class="btn gh" data-deckall="${s.id}">Adicionar todos os termos à revisão</button></div>`;
@@ -445,6 +538,7 @@ function closePanel(){P.classList.remove("open");sel=null}
 P.addEventListener("click",e=>{
  if(e.target.closest("[data-x]"))return closePanel();
  const d=e.target.closest("[data-deck]");if(d){addDeck(d.dataset.deck);select("t",d.dataset.deck)}
+ const qb=e.target.closest("[data-quiz]");if(qb){openQuiz(qb.dataset.quiz);return}
  const a=e.target.closest("[data-deckall]");if(a){SBI[a.dataset.deckall].t.forEach(addDeck);a.textContent="✓ Adicionados"}
  const s=e.target.closest("[data-sub] [data-s]");if(s){setSt(s.closest("[data-sub]").dataset.sub,s.dataset.s);select("s",sel.id)}
 });
@@ -470,6 +564,37 @@ DL.addEventListener("click",e=>{
  if(v==="0")rq.push(id);save("gi2-deck",DK);flip=false;drawCard();
 });
 M.addEventListener("click",e=>{if(e.target===M){M.style.display="none";renderSide()}});
+
+/* ---------- Teste de múltipla escolha ---------- */
+let qz=null;
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function openQuiz(id){
+ qz={id,i:0,ok:0,pick:null,qs:QZ[id].map(([p,o,x])=>({p,x,o:shuf(o.map((t,k)=>({t,c:k===0})))}))};
+ M.style.display="flex";drawQuiz();
+}
+function drawQuiz(){
+ const s=SBI[qz.id],n=qz.qs.length;
+ if(qz.i>=n){
+  const ok=qz.ok,pass=ok>=Math.ceil(n*.8),done=stOf(s.id)==="done";
+  DL.innerHTML=`<div class="flash"><div class="mono" style="font-size:11px;color:var(--mute)">TESTE · ${esc(s.n.toUpperCase())}</div><h3 style="color:${pass?"var(--done)":"var(--amber)"}">${ok}/${n}</h3><p>${pass?(ok===n?"Gabaritou! Aula dominada.":"Muito bem, aula dominada."):"Reveja os vídeos e os termos desta aula e tente de novo."}</p>${QS[s.id]?`<p style="color:var(--mute);font-size:13px">Melhor nota: ${QS[s.id].b}/${n}</p>`:""}</div>
+  <div class="acts">${pass&&!done?`<button class="btn" data-q="done">Marcar aula como concluída</button>`:""}<button class="btn${pass&&!done?" gh":""}" data-q="redo">Refazer</button><button class="btn gh" data-r="close">Fechar</button></div>`;
+  return;
+ }
+ const q=qz.qs[qz.i],a=qz.pick!==null;
+ DL.innerHTML=`<div class="mono" style="font-size:11px;color:var(--mute);text-align:center">TESTE · ${esc(s.n.toUpperCase())} · ${qz.i+1} DE ${n}</div>
+ <h3 style="font:600 19px 'Space Grotesk';margin:14px 0 12px;line-height:1.35">${esc(q.p)}</h3>
+ ${q.o.map((o,k)=>`<button class="qo${a&&o.c?" ok":""}${a&&k===qz.pick&&!o.c?" no":""}" data-qa="${k}"${a?" disabled":""}>${a&&o.c?"✓ ":a&&k===qz.pick?"✕ ":""}${esc(o.t)}</button>`).join("")}
+ ${a?`<p style="margin:12px 0 0;font-size:14px;color:${q.o[qz.pick].c?"var(--done)":"var(--rose)"}">${q.o[qz.pick].c?"Certo!":"Não foi dessa vez."} <span style="color:#c3c8d8">${esc(q.x)}</span></p>`:""}
+ <div class="acts">${a?`<button class="btn" data-q="next">${qz.i+1<n?"Próxima":"Ver resultado"}</button>`:""}<button class="btn gh" data-r="close">Sair</button></div>`;
+}
+DL.addEventListener("click",e=>{
+ if(!qz||M.style.display!=="flex")return;
+ const a=e.target.closest("[data-qa]");if(a&&qz.pick===null&&qz.i<qz.qs.length){qz.pick=+a.dataset.qa;if(qz.qs[qz.i].o[qz.pick].c)qz.ok++;return drawQuiz()}
+ const b=e.target.closest("[data-q]");if(!b)return;const v=b.dataset.q;
+ if(v==="next"){qz.i++;qz.pick=null;if(qz.i>=qz.qs.length){const o=QS[qz.id];QS[qz.id]={b:Math.max(o?o.b:0,qz.ok),l:qz.ok,ts:Date.now()};save("gi2-quiz",QS);if(sel&&sel.k==="s"&&sel.id===qz.id)select("s",qz.id);if(cur==="trilha")renderTrail()}return drawQuiz()}
+ if(v==="redo")return openQuiz(qz.id);
+ if(v==="done"){setSt(qz.id,"done");if(sel&&sel.k==="s"&&sel.id===qz.id)select("s",qz.id);return drawQuiz()}
+});
 
 /* ---------- Busca ---------- */
 const Q=$("#q"),R=$("#res");let rr=[],ri=0;
@@ -509,7 +634,7 @@ function renderProfs(){
 function renderTrail(){
  $("#tlist").innerHTML=LV.map(l=>{const ss=SB.filter(s=>s.lv===l.id),d=ss.filter(s=>stOf(s.id)==="done").length;
  return`<div class="lvcard"><div class="lvhead"><span class="tag">${l.id} · ${esc(l.w.toUpperCase())}</span><h3>${esc(l.n)}</h3><span style="color:var(--mute);font-size:13px;margin-left:auto">${d}/${ss.length} concluídas</span></div><p style="color:var(--mute);margin:4px 0 10px;font-size:14px">${esc(l.d)}</p><div class="prog"><i style="width:${d/ss.length*100}%"></i></div>
- ${ss.map(s=>{const vids=s.t.flatMap(t=>TM[t].v),w=vids.filter(y=>WT[y]).length;return`<div class="sbj"><button data-open="s:${s.id}">${esc(s.n)} <span style="color:var(--mute);font-weight:400;font-size:13px">· ${w}/${vids.length} vídeos</span></button><div class="seg" data-sub2="${s.id}">${[["todo","A fazer"],["doing","Cursando"],["done","Concluída"]].map(([k,n])=>`<button data-s="${k}" class="${stOf(s.id)===k?"on":""}">${n}</button>`).join("")}</div></div>`}).join("")}</div>`}).join("");
+ ${ss.map(s=>{const vids=s.t.flatMap(t=>TM[t].v),w=vids.filter(y=>WT[y]).length;return`<div class="sbj"><button data-open="s:${s.id}">${esc(s.n)} <span style="color:var(--mute);font-weight:400;font-size:13px">· ${w}/${vids.length} vídeos${QS[s.id]?` · teste ${QS[s.id].b}/${QZ[s.id].length}`:""}</span></button><div class="seg" data-sub2="${s.id}">${[["todo","A fazer"],["doing","Cursando"],["done","Concluída"]].map(([k,n])=>`<button data-s="${k}" class="${stOf(s.id)===k?"on":""}">${n}</button>`).join("")}</div></div>`}).join("")}</div>`}).join("");
 }
 $("#tlist").addEventListener("click",e=>{const b=e.target.closest("[data-sub2] [data-s]");if(b)setSt(b.closest("[data-sub2]").dataset.sub2,b.dataset.s)});
 function renderDiary(){
@@ -522,7 +647,7 @@ $("#dlist").addEventListener("click",e=>{const b=e.target.closest("[data-del]");
 let armed=null;
 document.querySelectorAll("[data-reset]").forEach(b=>b.onclick=()=>{
  const k=b.dataset.reset;if(armed!==k){armed=k;$("#rmsg").textContent="Clique de novo no mesmo botão para confirmar.";return}
- armed=null;if(k==="st"){ST={};save("gi2-status",ST)}if(k==="dk"){DK={};save("gi2-deck",DK)}if(k==="di"){DI=[];save("gi2-diary",DI)}if(k==="wt"){WT={};save("gi2-watched",WT)}
+ armed=null;if(k==="st"){ST={};save("gi2-status",ST)}if(k==="dk"){DK={};save("gi2-deck",DK)}if(k==="di"){DI=[];save("gi2-diary",DI)}if(k==="wt"){WT={};save("gi2-watched",WT)}if(k==="qz"){QS={};save("gi2-quiz",QS)}
  $("#rmsg").textContent="Pronto, dados apagados.";renderSide();
 });
 
