@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Galáxia da Liderança</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm night-sky study console for a new or growing leader, warm and direct
+   IDEA: a star chart — leadership from "liderar a si mesmo" to "visão e legado"
+   PICTURE: live canvas galaxy: sun = daily cycle, 7 phase orbits, lesson planets, term moons, channel stars
+   COLOUR and TYPE: deep space #07080d, ink #e6e9f2, cyan terms, amber in-progress, violet teachers; Space Grotesk + Inter
+   LAYOUT: header nav, left "Hoje" rail, centre galaxy, right drawer, in-page video player */
+:root{color-scheme:dark;--bg:#07080d;--bg2:#0d0f17;--line:#1c2030;--ink:#e6e9f2;--mute:#8b91a7;--cyan:#3ee6c1;--amber:#f5b942;--violet:#a98bfa;--todo:#9aa0b5;--done:#3ee6c1;--rose:#ff8a8a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+a{color:var(--cyan);text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+header{height:54px;display:flex;align-items:center;gap:14px;padding:0 14px;border-bottom:1px solid var(--line);background:#090a10}
+.logo{display:flex;align-items:center;gap:8px;font:600 15px "Space Grotesk",sans-serif;white-space:nowrap}
+.logo i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6d8,#f5b942 45%,#7a4b00);box-shadow:0 0 12px #f5b94299}
+.search{position:relative;flex:1;max-width:360px}
+.search input{width:100%;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 44px 0 12px;font-size:14px}
+.search kbd{position:absolute;right:8px;top:8px;font:11px "JetBrains Mono";color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.results{position:absolute;top:40px;left:0;right:0;background:#10131d;border:1px solid var(--line);border-radius:10px;padding:6px;z-index:30;display:none;max-height:60vh;overflow:auto}
+.results button{display:flex;width:100%;gap:10px;align-items:baseline;text-align:left;background:none;border:0;padding:8px;border-radius:6px}
+.results button:hover,.results button.on{background:#1a1e2b}
+.results small{color:var(--mute);margin-left:auto;font-size:11px;white-space:nowrap}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav a{color:var(--mute);padding:7px 10px;border-radius:7px;font-size:14px;white-space:nowrap}
+nav a.on{color:var(--ink);background:#171a26}nav a:hover{color:var(--ink)}
+#menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:40px;height:36px}
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);height:calc(100% - 54px)}
+aside{border-right:1px solid var(--line);overflow:auto;padding:14px;background:#090a10}
+.lab{font:500 11px "JetBrains Mono";color:var(--mute);margin:4px 2px 8px}
+.card{display:block;width:100%;text-align:left;background:#0f121b;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.card:hover{border-color:#2c3247}
+.card .k{font:500 10.5px "JetBrains Mono";color:var(--cyan)}
+.card b{display:block;font-weight:600;margin:2px 0}
+.card span{color:var(--mute);font-size:13px}
+.card.am{background:#1a1408;border-color:#3a2c10}.card.am .k{color:var(--amber)}
+.card.vi .k{color:var(--violet)}
+.prog{height:4px;background:#1a1e2b;border-radius:3px;overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;background:var(--cyan)}
+.orb{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:7px 4px;border-radius:6px;text-align:left}
+.orb:hover,.orb.on{background:#141724}
+.orb em{font:500 11px "JetBrains Mono";color:var(--mute);font-style:normal;width:22px}
+.dots{margin-left:auto;display:flex;gap:3px}.dots i{width:6px;height:6px;border-radius:50%;background:#2a2f40}
+.dots i.c{background:var(--amber)}.dots i.d{background:var(--done)}
+main{position:relative;overflow:hidden}
+#stage{position:absolute;inset:0;touch-action:none}
+#sky{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#sky.drag{cursor:grabbing}
+.ctrl{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:4px;z-index:5}
+.ctrl button,.lvl button{background:#10131cdd;border:1px solid var(--line);border-radius:7px;min-width:34px;height:34px;color:var(--ink)}
+.lvl{position:absolute;left:12px;bottom:12px;display:flex;gap:4px;flex-wrap:wrap;z-index:5;max-width:calc(100% - 24px)}
+.lvl button{padding:0 10px;font:500 12px "JetBrains Mono"}
+.lvl button.on{border-color:var(--cyan);color:var(--cyan)}
+.legend{position:absolute;right:14px;bottom:14px;display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--mute);z-index:5;background:#090a10cc;padding:6px 10px;border-radius:8px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:-0.5px}
+.hint{position:absolute;left:58px;top:14px;color:var(--mute);font-size:12.5px;z-index:4;pointer-events:none}
+.page{position:absolute;inset:0;z-index:10;overflow:auto;padding:28px clamp(16px,4vw,48px) 60px;display:none;background:var(--bg)}
+.page h1{font:600 clamp(26px,3vw,34px)/1.1 "Space Grotesk",sans-serif;margin:0 0 6px}
+.page p.sub{color:var(--mute);margin:0 0 22px;max-width:70ch}
+.wrap{max-width:1100px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.chips button{background:#10131c;border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:13px;min-height:34px}
+.chips button.on{border-color:var(--cyan);color:var(--cyan)}
+.fld{width:100%;max-width:420px;height:42px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:0 12px;font-size:16px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:200px 70px minmax(0,1fr) 70px;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 6px;align-items:baseline}
+.row:hover{background:#0f121b}
+.row b{font-weight:600}.row small{display:block;color:var(--mute);font-size:12px}
+.tag{font:500 11px "JetBrains Mono";color:var(--cyan);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:26px}
+.cr{background:#0f121b;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.cr h3{margin:0;font:600 16px "Space Grotesk"}
+.cr p{margin:0;color:#c3c8d8;font-size:13.5px}
+.cr .meta{font:500 11px "JetBrains Mono";color:var(--violet)}
+.cr .act{margin-top:auto;padding-top:6px}
+h2{font:600 19px "Space Grotesk";margin:26px 0 10px}
+.lvcard{background:#0f121b;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.lvhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lvcard h3{margin:0;font:600 18px "Space Grotesk"}
+.sbj{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.sbj>button{background:none;border:0;padding:0;text-align:left;font-weight:500;flex:1;min-height:32px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:6px 10px;font-size:12px;color:var(--mute);min-height:32px}
+.seg button.on[data-s=todo]{background:#1d2130;color:var(--ink)}
+.seg button.on[data-s=doing]{background:#3a2c10;color:var(--amber)}
+.seg button.on[data-s=done]{background:#0f3229;color:var(--cyan)}
+textarea{width:100%;max-width:720px;min-height:130px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:12px;font:16px/1.5 Inter}
+.btn{background:var(--cyan);color:#04140f;border:0;border-radius:8px;padding:10px 16px;font-weight:600;min-height:42px}
+.btn.gh{background:#151926;color:var(--ink);border:1px solid var(--line)}
+.btn.warn{background:#3a1515;color:var(--rose);border:1px solid #5a2222}
+.entry{max-width:720px;border-left:2px solid #ff9f5a;padding:4px 0 4px 14px;margin:14px 0}
+.entry time{font:500 11px "JetBrains Mono";color:var(--mute)}
+.entry p{margin:4px 0;white-space:pre-wrap}
+.entry button{background:none;border:0;color:var(--mute);font-size:12px;padding:0}
+#panel{position:fixed;top:54px;right:0;bottom:0;width:min(420px,100%);background:#0b0d14;border-left:1px solid var(--line);transform:translateX(105%);transition:transform .25s ease;z-index:20;overflow:auto;padding:18px 20px 40px}
+#panel.open{transform:none}
+#panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#panel .top button{background:none;border:0;color:var(--mute);min-height:36px}
+#panel h2{font:600 26px/1.1 "Space Grotesk";margin:4px 0 6px}
+#panel .aka{color:var(--mute);font-size:13px;margin-bottom:14px}
+#panel h4{font:500 11px "JetBrains Mono";color:var(--mute);margin:18px 0 4px}
+#panel p{margin:0;color:#d6dae6}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:16px}
+.box.op{border-left:3px solid var(--violet);background:#110f1c}
+.box .t{font:500 11px "JetBrains Mono";color:var(--violet);margin-bottom:8px}
+.vid{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;width:100%;text-align:left;background:none;border:0;padding:6px 0;border-top:1px solid #ffffff0d}
+.vid:first-of-type{border-top:0}
+.th{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:linear-gradient(135deg,#2a2150,#123b35)}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;text-shadow:0 1px 6px #000}
+.th em{position:absolute;right:4px;bottom:3px;font:500 10px "JetBrains Mono";background:#000b;padding:0 4px;border-radius:3px;font-style:normal;z-index:1}
+.vid b{display:block;font-weight:500;font-size:13.5px;line-height:1.35}
+.vid small{color:var(--violet);font-size:12px}
+.vid .ok{color:var(--cyan);font-size:11px;margin-left:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#141826;border:1px solid var(--line);border-radius:20px;padding:5px 11px;margin:4px 4px 0 0;font-size:13px;min-height:32px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+#modal,#player{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+#modal .dlg{width:min(480px,100%);background:#0f121b;border:1px solid var(--line);border-radius:14px;padding:22px}
+.pv{width:min(960px,100%);background:#0b0d14;border:1px solid var(--line);border-radius:14px;overflow:hidden;max-height:100%;display:flex;flex-direction:column}
+.pv .frame{position:relative;aspect-ratio:16/9;background:#000}
+.pv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pv .bar{display:flex;gap:12px;align-items:center;padding:12px 16px;flex-wrap:wrap}
+.pv .bar div{flex:1;min-width:200px}
+.pv .bar b{display:block;font-weight:600}.pv .bar small{color:var(--violet)}
+.pv .nx{padding:0 16px 14px;color:var(--mute);font-size:12.5px}
+.flash{min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:center}
+.flash h3{font:600 28px "Space Grotesk";margin:0}
+.flash p{color:#c3c8d8;margin:0}
+.dlg .acts{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.qo{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#141826;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.qo:hover:not([disabled]){border-color:var(--cyan)}.qo[disabled]{cursor:default}
+.qo.ok{border-color:var(--done);color:var(--done)}.qo.no{border-color:var(--rose);color:var(--rose)}
+.boxes{display:flex;gap:6px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.boxes span{font:500 11px "JetBrains Mono";color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.note{font-size:12px;color:var(--mute);margin-top:22px}
+.cycle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 10px}
+.cycle div{background:#0f121b;border:1px solid var(--line);border-radius:12px;padding:14px}
+.cycle b{display:block;font:600 22px "Space Grotesk"}
+.cycle span{font:500 11px "JetBrains Mono";color:var(--amber)}
+.cycle p{margin:6px 0 0;color:#c3c8d8;font-size:13.5px}
+.pr{max-width:760px}
+.pr li{margin-bottom:12px;color:#d6dae6}.pr li b{color:var(--ink)}
+.pr small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+table.wk{border-collapse:collapse;width:100%;max-width:820px;font-size:14px}
+table.wk td,table.wk th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+table.wk th{font:500 11px "JetBrains Mono";color:var(--mute)}
+table.wk td:first-child{white-space:nowrap;color:var(--amber);font-family:"JetBrains Mono";font-size:12.5px}
+aside nav.mob{display:none}
+@media(max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ aside{position:fixed;top:54px;left:0;bottom:0;width:290px;z-index:25;transform:translateX(-105%);transition:transform .25s}
+ aside.open{transform:none;box-shadow:20px 0 40px #000a}
+ aside nav.mob{display:flex;flex-wrap:wrap;margin-bottom:14px}
+ #menu{display:block}
+ header>nav{display:none}
+ .search{max-width:none}.search kbd{display:none}.search input{padding-right:12px}
+ #panel{top:auto;height:72vh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;transform:translateY(105%)}
+ .legend,.hint{display:none}
+ .row{grid-template-columns:minmax(0,1fr) auto}.row>span:nth-child(3){grid-column:1/-1}.row>span:nth-child(4){display:none}
+ .cycle{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #player{padding:0}.pv{border-radius:0;border:0}
+}
+@media(prefers-reduced-motion:reduce){#panel,aside{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <button id="menu" aria-label="Menu">☰</button>
+ <div class="logo"><i></i>Galáxia da Liderança</div>
+ <div class="search"><input id="q" placeholder="Buscar aula, termo, canal…" autocomplete="off" aria-label="Buscar"><kbd>Ctrl K</kbd><div class="results" id="res"></div></div>
+ <nav id="nav"></nav>
+</header>
+<div class="app">
+ <aside id="side">
+  <nav class="mob" id="nav2"></nav>
+  <div class="lab">Hoje</div>
+  <div id="today"></div>
+  <div class="lab" style="display:flex;justify-content:space-between"><span>Curso</span><span id="cnt"></span></div>
+  <div class="prog"><i id="bar"></i></div>
+  <div class="lab">Órbitas (fases do método)</div>
+  <div id="orbs"></div>
+ </aside>
+ <main>
+  <section id="stage">
+   <canvas id="sky" aria-label="Mapa da galáxia: arraste para mover, role para aproximar, clique num astro para abrir"></canvas>
+   <div class="ctrl"><button id="zin" aria-label="Aproximar">+</button><button id="zout" aria-label="Afastar">−</button><button id="zfit" aria-label="Enquadrar">⤢</button><button id="zpause" aria-label="Pausar">❚❚</button></div>
+   <div class="hint">Arraste para mover · role para aproximar · clique num astro</div>
+   <div class="lvl" id="lvl"></div>
+   <div class="legend"><span><i style="background:var(--todo)"></i>A fazer</span><span><i style="background:var(--amber)"></i>Cursando</span><span><i style="background:var(--done)"></i>Concluída</span><span><i style="background:var(--cyan);width:5px;height:5px"></i>Termo</span><span><i style="background:var(--violet)"></i>Canal</span></div>
+  </section>
+
+  <section class="page" id="v-metodo"><div class="wrap">
+   <h1>O caminho do líder</h1>
+   <p class="sub">Liderança se aprende como qualquer habilidade: entender o conceito, praticar com pessoas reais e refletir sobre o que aconteceu. A galáxia vai de liderar a si mesmo até formar novos líderes.</p>
+   <div class="cycle">
+    <div><span>1 · APRENDER</span><b>15 min</b><p>Um vídeo curto e o termo da aula: o que é e como funciona.</p></div>
+    <div><span>2 · REVISAR</span><b>5 min</b><p>Cartões de revisão espaçada dos termos já estudados.</p></div>
+    <div><span>3 · PRATICAR</span><b>no trabalho</b><p>O exercício “como treinar” de cada termo, aplicado com a equipe de verdade.</p></div>
+    <div><span>4 · REFLETIR</span><b>5 min</b><p>No Diário: o que aconteceu, o que funcionou e o que muda amanhã.</p></div>
+   </div>
+   <p class="note" style="margin-top:4px">Cerca de 25 minutos de estudo por dia, mais a prática durante o trabalho. Com uma ou duas aulas por semana, a trilha completa leva cerca de três meses.</p>
+   <h2>Por que essa ordem</h2>
+   <ol class="pr">
+    <li><b>Liderar começa por liderar a si mesmo.</b> As competências emocionais — autoconsciência, autocontrole, empatia — aparecem como o que distingue os líderes mais eficazes.<small>Daniel Goleman, “What Makes a Leader?”, Harvard Business Review (1998)</small></li>
+    <li><b>Comunicação é a ferramenta de todo o resto.</b> Dar feedback, delegar, negociar e conduzir mudanças são, no fundo, conversas; por isso o modo de falar e de ouvir vem logo no início.<small>Marshall Rosenberg, Comunicação Não Violenta</small></li>
+    <li><b>Não existe um estilo único.</b> O mesmo líder precisa dirigir quem está começando e dar autonomia a quem já domina a tarefa.<small>Paul Hersey e Ken Blanchard, liderança situacional</small></li>
+    <li><b>Confiança vem antes de desempenho.</b> Equipes em que as pessoas podem errar e discordar sem medo aprendem mais e contam os problemas cedo.<small>Amy Edmondson (1999); Google, Projeto Aristóteles</small></li>
+    <li><b>A maior parte do aprendizado vem da prática.</b> O modelo 70-20-10 atribui cerca de 70% do desenvolvimento a desafios no trabalho, 20% às relações e ao feedback e 10% a cursos — por isso cada termo traz um exercício para fazer com a equipe.<small>McCall, Lombardo e Eichinger, Center for Creative Leadership</small></li>
+    <li><b>Revisar espaçado fixa mais com o mesmo tempo.</b> Revisões distribuídas ao longo dos dias rendem mais do que estudar tudo de uma vez.<small>Cepeda e colegas, meta-análise sobre prática distribuída, Psychological Bulletin (2006)</small></li>
+    <li><b>Mudança precisa de método.</b> O avançado trata de influência e de conduzir pessoas por mudanças, seguindo etapas como criar urgência e consolidar na cultura.<small>John Kotter, Leading Change (1996)</small></li>
+   </ol>
+   <h2>As fases</h2>
+   <table class="wk"><tr><th>Quando</th><th>Foco</th><th>Órbitas</th></tr>
+    <tr><td>Semanas 1–2</td><td>Autoconhecimento, emoções, tempo e hábitos.</td><td>F1 Liderar a si mesmo</td></tr>
+    <tr><td>Semanas 2–4</td><td>Falar em público, voz, corpo, escuta, CNV e assertividade.</td><td>F2 Comunicação</td></tr>
+    <tr><td>Semanas 4–5</td><td>Líder × chefe, liderança situacional, delegar e dar feedback.</td><td>F3 Primeiros passos</td></tr>
+    <tr><td>Semanas 6–7</td><td>Motivação, reconhecimento, reunião 1:1, confiança e conflitos.</td><td>F4 Liderar equipes</td></tr>
+    <tr><td>Semanas 8–9</td><td>Metas SMART, indicadores, reuniões, decisão e PDCA.</td><td>F5 Gestão e resultados</td></tr>
+    <tr><td>Avançado · semanas 10–11</td><td>Persuasão ética, negociação, storytelling e gestão da mudança.</td><td>F6 Influência</td></tr>
+    <tr><td>Avançado · semana 12 em diante</td><td>Estratégia, cultura, desenvolver sucessores e liderar pelo exemplo.</td><td>F7 Visão e legado</td></tr>
+   </table>
+   <div style="margin-top:22px"><button class="btn" data-open="t:autoconhecimento">Começar pela primeira aula</button></div>
+  </div></section>
+  <section class="page" id="v-glossario"><div class="wrap"><h1>Glossário</h1><p class="sub">Cada termo tem o que é, como funciona, como treinar e vídeos em português que tocam aqui mesmo.</p><input class="fld" id="gq" placeholder="Filtrar termos…"><div class="chips" id="gch"></div><div id="glist"></div></div></section>
+  <section class="page" id="v-professores"><div class="wrap"><h1>Canais</h1><p class="sub">Quem ensina liderança e comunicação nos vídeos desta galáxia. Clique num vídeo para assistir sem sair da página.</p><div id="clist"></div></div></section>
+  <section class="page" id="v-trilha"><div class="wrap"><h1>Trilha</h1><p class="sub">As sete fases do método. Marque cada aula como a fazer, cursando ou concluída — os planetas mudam de cor.</p><div id="tlist"></div></div></section>
+  <section class="page" id="v-diario"><div class="wrap"><h1>Diário</h1><p class="sub">Escreva o que aprendeu hoje e o que vai aplicar com a equipe. Três linhas já fazem diferença. Fica salvo só neste navegador.</p><textarea id="dtext" placeholder="Hoje aprendi… / Amanhã vou aplicar…"></textarea><div style="margin:10px 0 8px"><button class="btn" id="dsave">Salvar entrada</button></div><div id="dlist"></div></div></section>
+  <section class="page" id="v-ajustes"><div class="wrap"><h1>Ajustes</h1><p class="sub">Progresso, vídeos assistidos, notas dos testes, baralho e diário ficam no armazenamento local deste navegador.</p>
+   <h2>Animação</h2><button class="btn gh" id="anim">Pausar órbitas</button>
+   <h2>Zerar dados</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn warn" data-reset="st">Zerar progresso da trilha</button><button class="btn warn" data-reset="wt">Zerar vídeos assistidos</button><button class="btn warn" data-reset="dk">Zerar baralho de revisão</button><button class="btn warn" data-reset="qz">Zerar notas dos testes</button><button class="btn warn" data-reset="di">Apagar diário</button></div><p class="note" id="rmsg"></p></div></section>
+ </main>
+</div>
+<div id="panel" role="dialog" aria-label="Detalhes"></div>
+<div id="modal"><div class="dlg" id="dlg"></div></div>
+<div id="player" role="dialog" aria-label="Videoaula"><div class="pv"><div class="frame" id="pframe"></div><div class="bar"><div><b id="ptitle"></b><small id="pch"></small></div><a class="btn gh" id="pyt" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center">Abrir no YouTube</a><button class="btn gh" id="pwatch">Marcar como assistido</button><button class="btn" id="pclose">Fechar</button></div><div class="nx" id="pnx"></div><div class="nx" id="pfile" style="display:none;color:var(--amber)">Se aparecer “Erro 153”, abra a galáxia pelo arquivo Abrir_Galaxia.bat desta pasta — aberto direto do disco, o YouTube bloqueia o player. Ou use “Abrir no YouTube”.</div></div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ---------- Fases (órbitas) ---------- */
+const LV=[
+ {id:"F1",n:"Liderar a si mesmo",w:"Semanas 1–2",d:"Antes de liderar pessoas: conhecer-se, controlar as emoções e o próprio tempo."},
+ {id:"F2",n:"Comunicação",w:"Semanas 2–4",d:"O modo de falar e de ouvir: voz, corpo, escuta e palavras que constroem."},
+ {id:"F3",n:"Primeiros passos",w:"Semanas 4–5",d:"O que muda quando você passa a liderar: postura, estilo, delegação e feedback."},
+ {id:"F4",n:"Liderar equipes",w:"Semanas 6–7",d:"Motivar, criar confiança e resolver conflitos no dia a dia do time."},
+ {id:"F5",n:"Gestão e resultados",w:"Semanas 8–9",d:"Metas, indicadores, reuniões, decisões e solução de problemas."},
+ {id:"F6",n:"Influência",w:"Avançado · semanas 10–11",d:"Persuadir com ética, negociar, contar histórias e conduzir mudanças."},
+ {id:"F7",n:"Visão e legado",w:"Avançado · semana 12 em diante",d:"Pensar estrategicamente, moldar a cultura e formar novos líderes."}];
+
+/* ---------- Canais ---------- */
+const TC={
+ tedx:{n:"TEDx Talks",ch:"TEDx Talks",w:"Palestras independentes no formato TED; aqui, edições brasileiras sobre autoconhecimento e escuta."},
+ cury:{n:"Augusto Cury",ch:"Augusto Cury",w:"Psiquiatra e escritor; fala de gestão da emoção e de liderar a si mesmo."},
+ sabercoletivo:{n:"Saber Coletivo",ch:"Saber Coletivo",w:"Resumos animados de ideias de psicologia e comportamento, como inteligência emocional e CNV."},
+ cubas:{n:"Adriana Cubas",ch:"Adriana Cubas",w:"Carreira e comportamento no trabalho, com foco em emoções e relações profissionais."},
+ ilustradamente:{n:"IlustradaMente",ch:"IlustradaMente",w:"Resumos animados de livros de produtividade, negócios e persuasão."},
+ abri:{n:"Abri Minha Empresa",ch:"Blog Abri Minha Empresa",w:"Conceitos de gestão explicados de forma simples: prioridades e planejamento."},
+ eslen:{n:"Eslen Delanogare",ch:"Eslen Delanogare",w:"Psicólogo; explica com base em pesquisas como mudar comportamentos e formar hábitos."},
+ hiroki:{n:"Dr. Hiroki Shinkai",ch:"Dr. Hiroki Shinkai",w:"Saúde e comportamento explicados de forma direta, incluindo como mudar hábitos."},
+ joeljota:{n:"Joel Jota",ch:"Joel Jota",w:"Alta performance, disciplina e comunicação; técnicas para falar em público."},
+ elprof:{n:"El Professor da Oratória",ch:"El Professor da Oratória",w:"Canal dedicado à oratória: falar em público, dicção e linguagem corporal."},
+ fono:{n:"Paula Moura",ch:"Dicas da Fono por Paula Moura",w:"Fonoaudióloga; exercícios de dicção, voz e ritmo de fala."},
+ metaforando:{n:"Metaforando",ch:"Metaforando",w:"Linguagem corporal e comunicação não verbal explicadas com exemplos."},
+ anahy:{n:"Anahy D'Amico",ch:"Papo com Anahy D'Amico",w:"Comportamento e relacionamentos: escuta, empatia e pessoas difíceis."},
+ cnvbr:{n:"Instituto CNV Brasil",ch:"Instituto CNV Brasil",w:"Difusão da Comunicação Não Violenta no Brasil, inclusive no ambiente de trabalho."},
+ minutos:{n:"Minutos Psíquicos",ch:"Minutos Psíquicos",w:"Animações curtas sobre psicologia do dia a dia."},
+ ohquemfala:{n:"ÓHQUEMFALA!",ch:"ÓHQUEMFALA! Comunicação e Oratória",w:"Comunicação no trabalho: assertividade e storytelling em apresentações."},
+ karnal:{n:"Leandro Karnal",ch:"Prazer, Karnal",w:"Historiador; na série “Profissional do Futuro” fala de liderança e feedback."},
+ cortella:{n:"Mario Sergio Cortella",ch:"Canal do Cortella",w:"Filósofo e educador; reflexões curtas sobre liderança e propósito."},
+ manzano:{n:"Murilo Manzano",ch:"Murilo Manzano",w:"Liderança prática para gestores: delegar, motivar, decidir e começar bem como líder."},
+ michele:{n:"Michele Gomes Dias",ch:"Michele Gomes Dias",w:"Explica o modelo de liderança situacional."},
+ sejalider:{n:"Seja Você o Líder",ch:"SEJA VOCÊ O LÍDER",w:"Modelos de liderança aplicados ao dia a dia."},
+ socios:{n:"Os Sócios Podcast",ch:"Os Sócios Podcast",w:"Podcast sobre empreendedorismo e gestão; aqui, quando delegar."},
+ svitlana:{n:"Svitlana Samoylenko",ch:"Svitlana Samoylenko",w:"Fórmulas práticas de comunicação no trabalho, como dar feedback em quatro passos."},
+ ted:{n:"TED",ch:"TED",w:"Palestras originais em inglês, com legendas em português."},
+ rufino:{n:"Geraldo Rufino",ch:"Geraldo Rufino",w:"Empresário; fala de engajar e cuidar de equipes."},
+ michelle:{n:"Michelle Coelho",ch:"Trabalhista para Empresas",w:"Gestão de pessoas e relações de trabalho; ideias práticas para motivar funcionários."},
+ frons:{n:"Frons Educação",ch:"Frons Educação",w:"Ferramentas de gestão de pessoas: reunião 1:1 e metas SMART."},
+ summit:{n:"Summit Portugal",ch:"Summit Portugal",w:"Trechos de palestras; aqui, Amy Edmondson sobre segurança psicológica."},
+ bley:{n:"Juliana Bley",ch:"Juliana Bley",w:"Segurança psicológica e comportamento nas equipes."},
+ lettieri:{n:"Flávio Lettieri",ch:"Flávio Lettieri",w:"Liderança no dia a dia: conflitos, funcionários difíceis e firmeza com respeito."},
+ seja:{n:"Seja Uma Pessoa Melhor",ch:"SejaUmaPessoaMelhor",w:"Resumos de livros de desenvolvimento pessoal, como metas SMART e O Monge e o Executivo."},
+ basso:{n:"Samuel M. Basso",ch:"Samuel M. Basso",w:"Explicações rápidas de conceitos de gestão, como KPI."},
+ montanari:{n:"Instituto Montanari",ch:"Instituto Montanari",w:"Indicadores de desempenho, com tipos e exemplos."},
+ hackeando:{n:"Hackeando a Carreira",ch:"Hackeando a Carreira",w:"Dicas de carreira e trabalho; aqui, como preparar boas reuniões."},
+ gislene:{n:"Gislene Isquierdo",ch:"UAU TV",w:"Gestão e atendimento; como conduzir reuniões produtivas."},
+ drucker:{n:"Gestão do Amanhã",ch:"Gestão do Amanhã",w:"Podcast de gestão; os pontos de Peter Drucker para tomar decisões."},
+ brains:{n:"Brains",ch:"Brains Desenvolvimento Profissional",w:"Ferramentas da qualidade na prática, como o ciclo PDCA."},
+ tres:{n:"3ens Desenvolvimento",ch:"3ens Desenvolvimento",w:"Ferramentas da qualidade com exemplos: 5 porquês, Ishikawa e 5W2H."},
+ posicione:{n:"Posicione-se",ch:"POSICIONE-SE",w:"Comunicação e persuasão com perfis difíceis."},
+ umpouco:{n:"Um Pouco Melhor",ch:"UM POUCO MELHOR",w:"Resumos de ideias de negociação e comportamento."},
+ fialkovits:{n:"Roberto Fialkovits",ch:"Roberto Fialkovits",w:"Técnicas práticas de negociação."},
+ endeavor:{n:"Endeavor Brasil",ch:"Endeavor Brasil",w:"Organização de apoio a empreendedores; palestras e-Talks sobre storytelling e cultura."},
+ epm:{n:"EPM",ch:"EPM",w:"Modelos de gestão explicados com animações, como as 8 etapas de Kotter."},
+ rhacademy:{n:"RH Academy",ch:"Elevos",w:"Conteúdo de RH e gestão de pessoas: gestão da mudança."},
+ nardon:{n:"Bruno Nardon",ch:"Bruno Nardon",w:"Empreendedor; planejamento estratégico sem fórmula mágica."},
+ solides:{n:"Sólides",ch:"Sólides",w:"Gestão de pessoas e RH: clima e cultura organizacional."},
+ carol:{n:"Carol Cabral Valente",ch:"Carol Cabral Valente",w:"Desenvolvimento de pessoas: como montar o PDI de um colaborador."},
+ agopian:{n:"Patricia Agopian",ch:"Liderança Executiva",w:"Carreira executiva e desenvolvimento de sucessores."},
+ wsut:{n:"WSUT",ch:"WSUT",w:"Vídeo curto sobre liderança pelo exemplo."}
+};
+Object.entries(TC).forEach(([id,c])=>c.id=id);
+const TCL=Object.values(TC);
+
+/* ---------- Termos e aulas ---------- */
+const TM={},VD={};
+const T=(id,lv,n,aka,what,how,train,vids)=>{TM[id]={id,lv,n,aka,what,how,train,v:vids.map(([y,c,t,d])=>{VD[y]={y,c,t,d,term:id};return y})}};
+T("autoconhecimento","F1","Autoconhecimento","forças · limites · valores","Saber o que você valoriza, onde é forte, onde tropeça e como reage sob pressão.","Quem não se conhece repete os mesmos erros com a equipe sem perceber. O autoconhecimento é a base que Daniel Goleman coloca no centro da inteligência emocional do líder.","Toda noite, anote uma situação do dia em que você reagiu no automático e o que faria diferente. Peça a duas pessoas de confiança: “o que eu faço que ajuda e o que atrapalha?”.",[["EoYYDYec8WQ","tedx","Sobre autoconhecimento e as nossas inteligências múltiplas — Bruna Lombardi","16:27"],["DpnIaVdeor8","cury","3 dicas para ser líder de si mesmo","15:00"]]);
+T("emocional","F1","Inteligência emocional","autocontrole · empatia","Perceber e regular as próprias emoções e reconhecer as dos outros.","O líder define o “clima” da equipe: se explode, todos se escondem; se mantém a calma, os problemas aparecem cedo. Goleman descreve cinco pilares: autoconsciência, autocontrole, motivação, empatia e habilidade social.","Quando sentir raiva, nomeie a emoção (“estou irritado”) e espere 90 segundos antes de responder. À noite, anote um momento em que alguém da equipe estava emocionalmente diferente.",[["mgGpIMaPAKQ","sabercoletivo","Inteligência emocional: o que é e como desenvolver (Daniel Goleman)","8:41"],["PAVaaGa_gug","cubas","Inteligência emocional no trabalho","14:24"]]);
+T("tempo","F1","Gestão do tempo","prioridades · urgente × importante","Escolher onde o tempo vai, em vez de deixar os imprevistos escolherem.","A matriz de Eisenhower separa o urgente do importante. O líder que só apaga incêndios nunca chega ao importante: planejar, desenvolver pessoas, prevenir problemas.","Toda manhã, escreva as 3 prioridades do dia antes de abrir o e-mail ou o WhatsApp. No fim da semana, veja quanto tempo foi para o “importante não urgente”.",[["45yjp63ihHE","ilustradamente","Como ser mais produtivo: a tríade do tempo (Christian Barbosa)","8:46"],["pFobgL9dfKY","abri","Matriz de Eisenhower: como priorizar as tarefas certas","9:45"]]);
+T("habitos","F1","Hábitos e disciplina","rotina · consistência","Comportamentos repetidos até ficarem automáticos, que não dependem de motivação.","Um hábito tem gatilho, rotina e recompensa. Começar pequeno e ligar o novo hábito a algo que você já faz aumenta muito a chance de ele ficar.","Escolha um único hábito de líder (ex.: 10 minutos de leitura ou uma conversa individual por dia) e marque no calendário por 30 dias.",[["FwZ9JvFSaFg","eslen","Como formar um novo hábito","7:43"],["vUeYIvbABeU","hiroki","Como mudar seus hábitos (para sempre)","19:09"]]);
+T("oratoria","F2","Falar em público","oratória","Transmitir uma ideia com clareza para um grupo, com segurança e começo, meio e fim.","O medo diminui com preparo e repetição, não com talento. Uma estrutura simples (abrir com o porquê, 3 pontos, fechar com o pedido) organiza qualquer fala.","Grave-se no celular falando 2 minutos sobre um assunto do trabalho. Assista, anote uma coisa para melhorar e grave de novo. Repita 3 vezes por semana.",[["N9EJ7gbJr5s","joeljota","Como falar em público: 5 técnicas que funcionam","18:43"],["JkhA2cxeOaA","elprof","Curso completo de oratória para iniciantes","15:02"]]);
+T("voz","F2","Voz, dicção e ritmo","modo de falar","Como você soa: clareza das palavras, velocidade, volume e pausas.","Falar rápido demais passa nervosismo; pausas passam segurança e dão tempo para o outro entender. Uma dicção clara evita retrabalho e mal-entendidos.","Leia um parágrafo em voz alta com uma caneta entre os dentes e depois sem ela. Treine fazer uma pausa de 2 segundos antes da frase mais importante.",[["rqgZIlYjFVg","fono","Como melhorar a dicção: 4 dicas + 4 exercícios","5:15"],["dIX-ZsjWaMU","fono","Como falar mais devagar: dicas práticas","7:32"]]);
+T("corpo","F2","Linguagem corporal","comunicação não verbal","Postura, gestos, olhar e expressão que acompanham (ou contradizem) o que você diz.","Quando o corpo e a fala discordam, as pessoas acreditam no corpo. Postura aberta, contato visual e mãos visíveis transmitem confiança.","Na próxima reunião, observe: braços cruzados? Olha para o celular? Escolha um ajuste (ex.: manter contato visual com quem fala) e pratique a semana toda.",[["JBp1-OyFjh8","metaforando","Como transmitir confiança com linguagem corporal","14:21"],["TnPkpim4u1w","elprof","Linguagem corporal: o que fazer com as mãos ao falar","10:08"]]);
+T("escuta","F2","Escuta ativa","ouvir para entender","Ouvir com atenção total, sem interromper, e confirmar que entendeu.","A maioria ouve para responder, não para entender. Parafrasear (“então o que você está dizendo é…”) evita mal-entendidos e faz a pessoa se sentir respeitada.","Numa conversa por dia, não interrompa e, antes de responder, repita com suas palavras o que ouviu. Pergunte “mais alguma coisa?” antes de dar sua opinião.",[["K5Kj-G7aVvY","anahy","Escuta ativa: a técnica que melhora seus relacionamentos","7:46"],["IsOb4Bg1ZjY","tedx","O poder transformador da escuta — Tati Brandão","9:44"]]);
+T("cnv","F2","Comunicação não violenta","CNV · Marshall Rosenberg","Falar em quatro passos: observação, sentimento, necessidade e pedido.","Separar o fato do julgamento (“você chegou 20 minutos atrasado” em vez de “você é irresponsável”) diminui a defesa do outro e abre espaço para resolver.","Reescreva uma crítica que você faria usando os 4 passos: “Quando [fato], eu me sinto [sentimento], porque preciso de [necessidade]. Você poderia [pedido]?”.",[["uofE9CnWDYU","sabercoletivo","Comunicação não violenta: o que é e como praticar (Marshall Rosenberg)","13:58"],["2RqAP2n9LJ4","cnvbr","Como é a comunicação não violenta no trabalho?","10:57"]]);
+T("assertiva","F2","Comunicação assertiva","nem passivo, nem agressivo","Dizer o que pensa e precisa de forma clara e respeitosa.","O passivo se cala e acumula; o agressivo impõe e afasta. O assertivo é direto sobre o problema e respeitoso com a pessoa.","Pratique dizer “não” com uma alternativa: “Hoje não consigo, mas posso amanhã às 10h”. Troque “você sempre…” por “eu preciso que…”.",[["rd1mCZVNnxE","minutos","Agressivo, passivo ou assertivo?","4:56"],["rqE_mxXlZik","ohquemfala","3 dicas para ter comunicação assertiva no trabalho","13:49"]]);
+T("liderchefe","F3","Líder × chefe","autoridade × poder","O chefe manda pelo cargo; o líder é seguido pela confiança que constrói.","O cargo dá poder formal, mas o respeito vem do exemplo, da coerência e de cuidar das pessoas. Bons líderes cobram resultado e desenvolvem quem entrega.","Liste 3 atitudes de um bom líder que você já teve e 3 de um chefe ruim. Escolha uma atitude boa para praticar esta semana.",[["kokSkCIOZAY","karnal","Liderança de sucesso (série Profissional do Futuro)","10:10"],["U9vi0acPujE","cortella","O bom líder inspira","2:31"],["RU08AijE32w","manzano","Como ser um líder de sucesso mesmo sendo iniciante","5:58"]]);
+T("situacional","F3","Liderança situacional","Hersey e Blanchard","Adaptar o estilo à maturidade de cada pessoa para cada tarefa: dirigir, orientar, apoiar ou delegar.","Quem está começando precisa de instrução clara; quem já domina precisa de autonomia. Usar o mesmo estilo com todos frustra os dois lados.","Para cada pessoa da equipe, anote numa tarefa importante: ela precisa de direção, orientação, apoio ou autonomia? Ajuste a próxima conversa.",[["yD2mRh20gmE","michele","Liderança situacional","6:34"],["nGmnBe8qpx8","sejalider","Liderança situacional: o que é e como aplicar","7:39"]]);
+T("delegar","F3","Delegar","passar a responsabilidade","Entregar uma tarefa com o resultado esperado, o prazo, a autonomia e o acompanhamento combinados.","Delegar não é largar: é combinar o “o quê” e o “até quando”, deixar o “como” com a pessoa e acompanhar nos pontos combinados. Quem não delega vira gargalo.","Escolha uma tarefa que só você faz e delegue esta semana. Combine em voz alta: resultado, prazo, limite de autonomia e quando vocês vão conversar.",[["fgHMOGlH85w","manzano","Método para delegar tarefas","12:44"],["sRmZve9WbUk","socios","Como saber quando delegar tarefas","7:05"]]);
+T("feedback","F3","Feedback","reconhecer e corrigir","Retorno específico sobre um comportamento e seu impacto, para repetir o que funciona ou ajustar o que não funciona.","Feedback bom é específico, próximo do fato e sobre o comportamento, não sobre a pessoa. Um modelo simples: situação, comportamento, impacto e próximo passo.","Dê hoje um feedback positivo específico (“na reunião, quando você mostrou os números, a decisão ficou fácil”). Prepare um corretivo usando situação, comportamento, impacto e próximo passo.",[["9GiafcoDf6E","karnal","O poder do feedback (série Profissional do Futuro)","10:10"],["WR1vB6s31DA","svitlana","Aprenda a dar feedback: fórmula simples com 4 passos","8:21"]]);
+T("motivacao","F4","Motivação e propósito","o porquê","O que faz cada pessoa querer dar o melhor: propósito, autonomia, crescimento, reconhecimento.","Motivação não se instala por discurso. O líder cria as condições: explica o porquê do trabalho, dá autonomia, remove obstáculos e mostra progresso.","Pergunte a cada pessoa da equipe: “o que te faz gostar de vir trabalhar?” e “o que mais te desanima aqui?”. Anote e resolva um desânimo.",[["vjsYKHS8SSY","manzano","Como motivar sua equipe","14:03"],["qp0HIF3SfI4","ted","Simon Sinek: como grandes líderes inspiram ação (em inglês, com legenda)","18:35"]]);
+T("engajamento","F4","Engajamento e reconhecimento","valorizar quem entrega","Mostrar que o esforço foi visto, de forma específica e na hora certa.","Reconhecimento não precisa custar dinheiro: um elogio específico, em público quando cabe, vale mais do que um “bom trabalho, pessoal”. Pessoas que se sentem vistas se envolvem mais.","Esta semana, reconheça uma pessoa por dia por algo específico. Escreva o nome e o motivo para não repetir sempre os mesmos.",[["Ci2JNUwqgkQ","rufino","Como engajar uma equipe?","3:22"],["L679O40B0Qc","michelle","7 ideias para motivar os funcionários da empresa","10:38"]]);
+T("umaum","F4","Reunião 1:1","one-on-one","Conversa individual e regular entre líder e liderado, com a pauta voltada para a pessoa.","É o espaço para ouvir dificuldades, alinhar expectativas, dar feedback e falar de desenvolvimento antes que os problemas cresçam.","Marque 20 minutos com uma pessoa da equipe. Pergunte: “como você está?”, “o que está atrapalhando?” e “como posso te ajudar?”. Fale pouco e anote.",[["UHMEYtSVlKw","frons","Reunião 1:1 (one-on-one): o que perguntar, como e quando fazer","9:46"]]);
+T("seguranca","F4","Confiança e segurança psicológica","Amy Edmondson","Clima em que as pessoas podem perguntar, errar e discordar sem medo de humilhação ou punição.","Equipes com segurança psicológica contam os problemas cedo e aprendem com os erros. O estudo Projeto Aristóteles, do Google, apontou esse como o fator mais importante das equipes eficazes.","Na próxima reunião, admita um erro seu e pergunte “o que eu estou deixando passar?”. Agradeça quem trouxer más notícias.",[["XX3U2D9yjro","summit","Como criar segurança psicológica no trabalho — Amy Edmondson","3:14"],["oJrLx0mtLWU","bley","Segurança psicológica","4:11"]]);
+T("conflitos","F4","Gestão de conflitos","mediação","Tratar desentendimentos cedo, separando pessoas de problemas e buscando acordos.","Conflito ignorado cresce. O líder ouve cada lado em particular, depois junto, foca em fatos e interesses e fecha com um combinado claro.","Pense num atrito na equipe. Converse com cada lado separadamente usando escuta ativa, depois reúna os dois para combinar um próximo passo concreto.",[["IsO3DxyZm20","lettieri","3 passos para gerenciar os conflitos da sua equipe","8:15"],["TcGvyk-Nits","lettieri","Como liderar funcionários difíceis","23:59"]]);
+T("smart","F5","Metas SMART","específica · mensurável · atingível · relevante · temporal","Metas claras que dizem o quê, quanto e até quando.","“Melhorar a qualidade” não é meta. “Reduzir as reclamações de 30 para 15 por mês até março” é: dá para medir, cobrar e comemorar.","Reescreva uma meta da sua equipe no formato SMART e confira cada uma das 5 letras.",[["xKquEgpqASY","seja","SMART: definindo metas mais eficazes","5:22"],["0D_MsAgc0iE","frons","Como fazer o método SMART na prática","7:28"]]);
+T("indicadores","F5","Indicadores (KPI)","medir o que importa","Números acompanhados com frequência que mostram se o trabalho está indo na direção da meta.","Sem indicador, a gestão vira opinião. Poucos indicadores, bem escolhidos e visíveis para a equipe, valem mais que um painel com 50 números.","Escolha 3 indicadores da sua área, defina a meta de cada um e deixe-os visíveis para a equipe, atualizados toda semana.",[["7EMVB5YidCo","basso","O que é KPI?","5:46"],["I2BfvSGc5t4","montanari","Indicadores de desempenho: tipos e exemplos","7:37"]]);
+T("reunioes","F5","Reuniões eficazes","pauta · tempo · decisões","Reuniões com objetivo, pauta, tempo definido e saída com responsáveis e prazos.","Toda reunião deve terminar com “quem faz o quê até quando”. Sem pauta e sem ata, a mesma conversa se repete na semana seguinte.","Na sua próxima reunião, mande a pauta antes, comece no horário e feche com uma lista de ações, responsáveis e prazos.",[["EdLIMCX9U9g","hackeando","Como fazer uma boa reunião no trabalho","9:29"],["rBz_V-6Plys","gislene","Como conduzir uma reunião produtiva","10:58"]]);
+T("decisao","F5","Tomada de decisão","decidir com método","Escolher entre alternativas com as informações disponíveis, no tempo certo, e assumir a escolha.","Esperar informação perfeita também é decidir, e muitas vezes a pior opção. Defina o problema, levante alternativas, ouça quem será afetado, decida e comunique o porquê.","Na próxima decisão importante, escreva: qual é o problema, 3 alternativas, prós e contras, e o que te faria mudar de ideia.",[["QQgiJcOm7aE","manzano","Como melhorar a tomada de decisão como líder","10:24"],["Edlwkdcm5wA","drucker","Os 7 pontos para tomar decisão segundo Peter Drucker","11:53"]]);
+T("pdca","F5","PDCA e causa raiz","planejar · fazer · checar · agir · 5 porquês","Ciclo de melhoria contínua e ferramentas para achar a causa real de um problema.","Corrigir só o sintoma faz o problema voltar. Os 5 porquês e o diagrama de Ishikawa levam à causa raiz; o PDCA testa a solução e padroniza o que deu certo.","Pegue um problema que se repete na sua área e pergunte “por quê?” cinco vezes. Monte um plano curto (o quê, quem, quando) e cheque o resultado em 2 semanas.",[["h02nyBNMB5U","brains","PDCA na prática: como funciona o ciclo","9:32"],["CmfkKiT1pTM","tres","5 porquês: exemplo prático","4:04"],["iMQgS_AcguI","tres","Ishikawa, 5 porquês e 5W2H: exemplo prático","13:12"]]);
+T("persuasao","F6","Persuasão ética","Cialdini · influência","Convencer pessoas mostrando razões e benefícios, sem manipular.","Robert Cialdini descreveu princípios de influência, como reciprocidade, coerência, prova social, autoridade, afeição e escassez. O líder os usa com transparência; manipular destrói a confiança.","Antes de propor uma mudança, escreva: o que a outra pessoa ganha com isso? Comece a conversa por aí.",[["2xCop-jVIk8","ilustradamente","As armas da persuasão (Robert Cialdini) — resumo animado","9:17"],["JKLW60PYvmo","posicione","Como falar com pessoas difíceis: estratégias de persuasão","9:25"]]);
+T("negociacao","F6","Negociação","ganha-ganha · Harvard","Chegar a acordos que atendam os interesses importantes das duas partes.","O método de Harvard separa as pessoas do problema e foca em interesses, não em posições. Saber sua alternativa caso não haja acordo (a BATNA) dá segurança para negociar.","Antes da próxima negociação (prazo, escala, recurso), escreva: o que eu realmente preciso, o que o outro provavelmente precisa e o que faço se não houver acordo.",[["96K_M7IpHPQ","umpouco","Negociadores de Harvard explicam: como conseguir o que deseja","13:06"],["JDaWSbD7TeU","fialkovits","6 técnicas para fechar bons acordos","6:43"]]);
+T("storytelling","F6","Storytelling","contar histórias","Usar histórias com personagem, conflito e desfecho para dar sentido a dados e ideias.","As pessoas esquecem números soltos, mas lembram de histórias. Uma história bem escolhida mostra por que uma mudança importa.","Na próxima apresentação, abra com uma situação real de 1 minuto (quem, qual problema, o que aconteceu) antes dos números.",[["ZAGhbUSQDf0","endeavor","Como fazer apresentações inesquecíveis usando storytelling","35:43"],["2RvzLzWc45A","ohquemfala","Como usar storytelling em apresentações","11:16"]]);
+T("mudanca","F6","Gestão da mudança","Kotter · 8 etapas","Conduzir as pessoas de como as coisas são para como precisam ser.","John Kotter descreve 8 etapas, que começam por criar senso de urgência e formar uma coalizão, e terminam por consolidar a mudança na cultura. A resistência costuma vir do medo de perder algo.","Para uma mudança que você precisa implantar, responda: por que agora? Quem são os aliados? Que vitória rápida dá para mostrar em 30 dias?",[["22coAwMD9M0","epm","O modelo de mudança de 8 etapas de Kotter explicado","10:16"],["ZYeDari8iXg","rhacademy","O que é gestão da mudança?","17:48"]]);
+T("estrategia","F7","Pensamento estratégico","estratégico · tático · operacional","Olhar além do dia a dia: aonde a área precisa chegar e quais escolhas levam até lá.","O operacional executa, o tático organiza e o estratégico escolhe o caminho. O líder que cresce reserva tempo para pensar no médio prazo e explica à equipe como o trabalho de hoje se conecta a ele.","Reserve 1 hora por mês, fora da rotina, para responder: onde a minha área precisa estar daqui a 1 ano? O que precisa parar, começar e continuar?",[["JjwZfXnNb3o","abri","Planejamento estratégico, tático e operacional","10:32"],["zy7R7orTlQs","nardon","O que é planejamento estratégico (sem fórmula mágica)","6:55"]]);
+T("cultura","F7","Cultura organizacional","o jeito de fazer as coisas aqui","Valores e comportamentos que realmente acontecem, não os que estão no quadro da parede.","A cultura é formada pelo que o líder tolera, cobra e celebra. Clima é como as pessoas se sentem hoje; cultura é o padrão que se repete ao longo do tempo.","Liste 3 comportamentos que você quer ver na equipe. Esta semana, celebre um exemplo de cada e não deixe passar um contraexemplo.",[["2-Bj-XJ8svA","endeavor","Cultura organizacional alavancando negócios — Patrícia Tavares","27:25"],["HJfDKsR_jV4","solides","Clima organizacional × cultura organizacional","4:37"]]);
+T("pdi","F7","Desenvolver pessoas e sucessores","PDI · plano de desenvolvimento individual","Planejar com cada pessoa como ela vai crescer e preparar quem pode assumir o seu lugar.","O modelo 70-20-10 diz que a maior parte do desenvolvimento vem da prática (70%), depois das relações e do feedback (20%) e só uma parte de cursos (10%). Um bom líder deixa sucessores prontos.","Monte um PDI simples com uma pessoa da equipe: 1 competência para desenvolver, 1 desafio prático, 1 pessoa para aprender junto e a data da próxima conversa.",[["lq875CrMvJY","carol","Como montar o PDI de um colaborador: passo a passo","14:06"],["vE7F8zqVW7I","agopian","Passo a passo para desenvolver sucessores","9:52"]]);
+T("servidora","F7","Liderança servidora e pelo exemplo","servir para liderar","Liderar colocando o crescimento das pessoas e o exemplo pessoal acima do status do cargo.","A autoridade duradoura vem de servir: remover obstáculos, cumprir o que promete e fazer antes de pedir. É a ideia central do livro “O Monge e o Executivo”, de James Hunter.","Pergunte à equipe: “o que eu posso tirar do seu caminho esta semana?”. Cumpra pelo menos uma coisa, e faça você mesmo algo que costuma só cobrar.",[["8KsuWERkk7Y","seja","O Monge e o Executivo: o que aprender sobre liderança","7:27"],["WicbqJD8OYQ","wsut","Liderança pelo exemplo","8:41"]]);
+
+/* ---------- Aulas (planetas) ---------- */
+const SB=[
+ ["conhecer","F1","Conhecer a si mesmo","Autoconhecimento e emoções.",["autoconhecimento","emocional"]],
+ ["autogestao","F1","Gestão de si","Tempo, prioridades e hábitos.",["tempo","habitos"]],
+ ["falarbem","F2","Falar bem","Falar em público, voz e corpo.",["oratoria","voz","corpo"]],
+ ["comunicar","F2","Comunicar com pessoas","Ouvir, falar sem ferir e ser claro.",["escuta","cnv","assertiva"]],
+ ["serlider","F3","Ser líder","Postura e estilo de liderança.",["liderchefe","situacional"]],
+ ["delegarfb","F3","Delegar e dar feedback","Passar tarefas e dar retorno.",["delegar","feedback"]],
+ ["motivar","F4","Motivar e engajar","Propósito, reconhecimento e conversas 1:1.",["motivacao","engajamento","umaum"]],
+ ["confianca","F4","Confiança e conflitos","Segurança psicológica e mediação.",["seguranca","conflitos"]],
+ ["metas","F5","Metas e rotina de gestão","Metas, indicadores e reuniões.",["smart","indicadores","reunioes"]],
+ ["resolver","F5","Decidir e resolver","Decisão e solução de problemas.",["decisao","pdca"]],
+ ["influenciar","F6","Influenciar e negociar","Persuasão ética e acordos.",["persuasao","negociacao"]],
+ ["conduzir","F6","Inspirar e mudar","Histórias e mudanças.",["storytelling","mudanca"]],
+ ["visao","F7","Visão e cultura","Estratégia e cultura.",["estrategia","cultura"]],
+ ["legado","F7","Formar líderes","Desenvolver pessoas e liderar pelo exemplo.",["pdi","servidora"]]
+].map(([id,lv,n,d,t])=>({id,lv,n,d,t}));
+const SBI={};SB.forEach(s=>{SBI[s.id]=s;s.t.forEach(t=>TM[t].sb=s.id);s.cr=[...new Set(s.t.flatMap(t=>TM[t].v.map(y=>VD[y].c)))]});
+const TML=Object.values(TM),VDL=Object.values(VD);
+TML.forEach(t=>t.cr=[...new Set(t.v.map(y=>VD[y].c))]);
+
+/* ---------- Testes de múltipla escolha (um por aula) ----------
+   Cada questão: [pergunta, [resposta certa, errada, errada, errada], explicação]. As opções são embaralhadas na tela. */
+const QZ={
+ conhecer:[
+  ["Por que o autoconhecimento vem antes de liderar outras pessoas?",["Quem não conhece as próprias reações repete os mesmos erros com a equipe","Porque o líder não precisa conhecer a equipe","Porque é exigido por lei","Porque substitui a experiência"],"Conhecer seus gatilhos e limites é o que permite mudar o comportamento."],
+  ["Qual é uma forma prática de aumentar o autoconhecimento?",["Pedir a pessoas de confiança o que você faz que ajuda e o que atrapalha","Evitar qualquer tipo de crítica","Comparar-se o tempo todo com outros líderes","Esperar a avaliação anual da empresa"],"Feedback de quem convive com você mostra pontos cegos."],
+  ["Segundo Daniel Goleman, quais são pilares da inteligência emocional?",["Autoconsciência, autocontrole, motivação, empatia e habilidade social","QI, memória e raciocínio lógico","Cargo, salário e tempo de casa","Oratória, postura e vocabulário"],"São os cinco componentes que Goleman descreveu."],
+  ["Você recebe uma notícia que te irrita no meio do expediente. O que a inteligência emocional sugere?",["Nomear a emoção e esperar um pouco antes de responder","Responder na hora, para mostrar autoridade","Fingir que não sentiu nada","Descontar na primeira pessoa que aparecer"],"Nomear a emoção e dar um intervalo reduz a reação impulsiva."],
+  ["Por que a emoção do líder afeta toda a equipe?",["Porque o líder define o clima: as pessoas ajustam o comportamento ao humor dele","Não afeta, cada um cuida da sua","Porque o líder faz o trabalho de todos","Só afeta quem trabalha no mesmo turno"],"Um líder explosivo faz a equipe esconder problemas."]],
+ autogestao:[
+  ["Na matriz de Eisenhower, onde o líder deveria investir mais tempo?",["No importante e não urgente: planejar, prevenir, desenvolver pessoas","No urgente e não importante","No que não é nem urgente nem importante","Só no que é urgente"],"É o quadrante que evita os incêndios de amanhã."],
+  ["Qual é um bom primeiro passo para organizar o dia?",["Definir as 3 prioridades antes de abrir e-mail e mensagens","Responder todas as mensagens primeiro","Fazer as tarefas mais fáceis primeiro, sempre","Não planejar para ficar flexível"],"Quem não escolhe as prioridades deixa os outros escolherem."],
+  ["Um hábito é formado por…",["Gatilho, rotina e recompensa","Motivação, sorte e talento","Promessa, culpa e esforço","Meta, prazo e punição"],"Mudar um hábito é mexer nessas três peças."],
+  ["Qual estratégia aumenta a chance de um novo hábito durar?",["Começar pequeno e ligá-lo a algo que você já faz","Mudar dez hábitos de uma vez","Depender só da força de vontade","Esperar estar muito motivado"],"Hábitos pequenos e ancorados viram automáticos mais rápido."],
+  ["Por que a gestão do tempo é uma questão de liderança e não só de produtividade?",["Porque o líder que só apaga incêndios não tem tempo para a equipe e para o futuro","Porque o líder precisa trabalhar mais horas que todos","Porque tempo não pode ser planejado","Não tem relação com liderança"],"Sem tempo para o importante, a equipe fica sem direção."]],
+ falarbem:[
+  ["O que mais reduz o medo de falar em público?",["Preparar e ensaiar a fala várias vezes","Decorar o texto palavra por palavra","Falar o mais rápido possível para acabar logo","Evitar todas as oportunidades de falar"],"O medo cai com preparo e repetição, não com talento."],
+  ["Qual estrutura simples organiza uma fala curta?",["Abrir com o porquê, apresentar até 3 pontos e fechar com o pedido","Começar pelos detalhes técnicos e terminar sem conclusão","Contar tudo o que sabe sobre o assunto","Ler os slides em voz alta"],"Começo, meio e fim claros ajudam quem escuta."],
+  ["Qual é o efeito de uma pausa antes de uma frase importante?",["Passa segurança e dá tempo para o público absorver","Mostra que você esqueceu o texto","Deixa a fala chata","Não tem efeito nenhum"],"Pausas bem colocadas destacam a mensagem."],
+  ["Quando a fala e a linguagem corporal se contradizem, as pessoas tendem a acreditar…",["No corpo","Nas palavras","No slide","Em quem fala mais alto"],"Por isso postura e olhar precisam combinar com o discurso."],
+  ["Qual exercício ajuda a melhorar a dicção?",["Ler em voz alta articulando bem, por exemplo com uma caneta entre os dentes","Falar baixo para ninguém notar os erros","Evitar palavras longas","Falar sempre mais rápido"],"Exercícios de articulação deixam as palavras mais claras."]],
+ comunicar:[
+  ["O que caracteriza a escuta ativa?",["Ouvir sem interromper e confirmar o que entendeu com suas palavras","Ouvir enquanto prepara a resposta","Concordar com tudo para evitar conflito","Fazer outra tarefa enquanto a pessoa fala"],"Parafrasear mostra que você entendeu e evita mal-entendidos."],
+  ["Quais são os 4 passos da Comunicação Não Violenta?",["Observação, sentimento, necessidade e pedido","Crítica, cobrança, prazo e punição","Elogio, crítica, elogio e despedida","Pergunta, resposta, réplica e tréplica"],"O modelo é de Marshall Rosenberg."],
+  ["Qual frase segue a CNV?",["“Quando o relatório chega depois das 10h, fico preocupado com o prazo. Você consegue entregar até as 9h?”","“Você é sempre atrasado.”","“Ninguém aqui leva nada a sério.”","“Se atrasar de novo, vai ver.”"],"Fato observável, sentimento, necessidade e pedido claro."],
+  ["O que diferencia a comunicação assertiva da agressiva?",["É direta sobre o problema e respeitosa com a pessoa","Usa um tom de voz mais alto","Evita falar do problema","Sempre cede ao outro"],"O assertivo não se cala nem ataca."],
+  ["Um colega pede uma tarefa que você não consegue fazer hoje. Qual resposta é assertiva?",["“Hoje não consigo, mas posso amanhã às 10h.”","“Tudo bem” (e não fazer)","“Você acha que eu não tenho o que fazer?”","Ignorar o pedido"],"Dizer não com uma alternativa é claro e respeitoso."]],
+ serlider:[
+  ["Qual é a diferença central entre chefe e líder?",["O chefe se apoia no cargo; o líder é seguido pela confiança que constrói","O líder ganha mais","O chefe trabalha mais","Não há diferença"],"O cargo dá poder; a confiança dá autoridade real."],
+  ["De onde vem a autoridade duradoura de um líder?",["Do exemplo, da coerência e do cuidado com as pessoas","Do tom de voz firme","Do tamanho da sala","Do medo que provoca"],"Respeito conquistado dura mais do que respeito imposto."],
+  ["O que propõe a liderança situacional?",["Adaptar o estilo à maturidade da pessoa para aquela tarefa","Usar o mesmo estilo com todos","Deixar cada um fazer como quiser","Mandar em situações de crise e sumir no resto"],"Modelo de Hersey e Blanchard: dirigir, orientar, apoiar, delegar."],
+  ["Um funcionário recém-contratado vai fazer uma tarefa pela primeira vez. Qual estilo tende a funcionar melhor?",["Dirigir: dar instruções claras e acompanhar de perto","Delegar totalmente","Não dizer nada para ele aprender sozinho","Só cobrar no fim"],"Quem está começando precisa de direção."],
+  ["E para alguém experiente e motivado naquela tarefa?",["Delegar: dar autonomia e acompanhar à distância","Dirigir passo a passo","Fazer a tarefa por ele","Cobrar a cada hora"],"Controle demais desmotiva quem já domina."]],
+ delegarfb:[
+  ["O que precisa ficar combinado ao delegar uma tarefa?",["Resultado esperado, prazo, nível de autonomia e quando vão acompanhar","Só o nome da tarefa","Apenas o “como fazer”, passo a passo","Nada: delegar é deixar a pessoa se virar"],"Delegar não é largar."],
+  ["Qual sinal mostra que o líder precisa delegar mais?",["Tudo depende dele e a equipe fica esperando suas decisões","A equipe tem autonomia demais","As tarefas terminam antes do prazo","Ele tem tempo livre para planejar"],"Quem não delega vira gargalo."],
+  ["Qual é a característica de um bom feedback?",["Específico, próximo do fato e sobre o comportamento","Genérico, para não magoar","Guardado para a avaliação anual","Sobre a personalidade da pessoa"],"Comportamento é algo que dá para mudar; personalidade, não."],
+  ["Qual destes é um feedback positivo bem dado?",["“Quando você mostrou os números na reunião, a decisão ficou fácil. Continue assim.”","“Bom trabalho, pessoal.”","“Você é ótimo.”","“Nada a reclamar.”"],"Dizer o que foi feito e o impacto faz a pessoa repetir."],
+  ["Um modelo simples para feedback corretivo é…",["Situação, comportamento, impacto e próximo passo","Elogio, crítica e ameaça","Crítica em público, para servir de exemplo","Mandar por mensagem e não tocar mais no assunto"],"Organiza a conversa e foca no que vai mudar."]],
+ motivar:[
+  ["O que o líder pode fazer para aumentar a motivação da equipe?",["Explicar o porquê do trabalho, dar autonomia e remover obstáculos","Fazer discursos motivacionais toda semana","Aumentar a cobrança","Esperar que cada um se motive sozinho"],"Motivação nasce das condições de trabalho, não do discurso."],
+  ["A ideia central de Simon Sinek em “Comece pelo porquê” é…",["As pessoas se engajam com o propósito antes do “o quê” e do “como”","Começar as reuniões com piadas","Explicar sempre os detalhes técnicos primeiro","Evitar falar de propósito no trabalho"],"O círculo dourado: por quê, como, o quê."],
+  ["Qual é a forma de reconhecimento mais eficaz?",["Elogio específico, logo depois do fato","“Bom trabalho, pessoal” no fim do ano","Só prêmios em dinheiro","Reconhecer sempre as mesmas pessoas"],"Específico e na hora mostra que o esforço foi visto."],
+  ["Para que serve a reunião 1:1?",["Ouvir a pessoa, alinhar expectativas, dar feedback e falar de desenvolvimento","Cobrar as tarefas atrasadas da equipe toda","Substituir a reunião geral","Passar recados da diretoria"],"A pauta é da pessoa, não do líder."],
+  ["Numa boa reunião 1:1, quem deve falar mais?",["O liderado","O líder","O RH","Ninguém: é só para assinar a ata"],"O líder pergunta, escuta e anota."]],
+ confianca:[
+  ["O que é segurança psicológica?",["Poder perguntar, errar e discordar sem medo de humilhação ou punição","Ter estabilidade no emprego","Ter um psicólogo na empresa","Nunca receber críticas"],"O conceito foi estudado por Amy Edmondson."],
+  ["Segundo o Projeto Aristóteles, do Google, qual foi o fator mais importante das equipes eficazes?",["Segurança psicológica","Salário alto","Ter os profissionais mais experientes","Trabalhar no mesmo escritório"],"Equipes seguras contam os problemas cedo."],
+  ["Qual atitude do líder aumenta a segurança psicológica?",["Admitir os próprios erros e agradecer quem traz más notícias","Punir em público quem erra","Dar a palavra final antes de ouvir a equipe","Ignorar perguntas “bobas”"],"O exemplo do líder mostra que errar e falar é permitido."],
+  ["Qual é o primeiro passo para tratar um conflito entre duas pessoas da equipe?",["Ouvir cada lado em particular, com escuta ativa","Decidir rápido quem está certo","Esperar que se resolva sozinho","Expor o conflito na reunião geral"],"Entender os dois lados antes de reuni-los."],
+  ["Como se fecha uma mediação de conflito?",["Com um combinado claro e concreto sobre o próximo passo","Com um pedido de desculpas obrigatório","Escolhendo um culpado","Sem nenhum combinado, para não constranger"],"Sem combinado, o conflito volta."]],
+ metas:[
+  ["O que significa SMART?",["Específica, mensurável, atingível, relevante e temporal","Simples, moderna, ágil, rápida e técnica","Segura, mínima, anual, real e total","Social, motivadora, ampla, rica e tática"],"As cinco características de uma meta bem escrita."],
+  ["Qual destas é uma meta SMART?",["Reduzir as reclamações de 30 para 15 por mês até março","Melhorar a qualidade","Ser a melhor equipe da empresa","Trabalhar com mais empenho"],"Tem o quê, quanto e até quando."],
+  ["O que é um indicador (KPI)?",["Um número acompanhado com frequência que mostra se o trabalho vai na direção da meta","Uma opinião do gestor sobre a equipe","Um relatório feito uma vez por ano","Qualquer dado da empresa"],"Sem indicador, a gestão vira opinião."],
+  ["Qual prática ajuda a equipe a usar bem os indicadores?",["Poucos indicadores, bem escolhidos e visíveis para todos","Um painel com 50 números","Deixar os números só com a diretoria","Atualizar uma vez por ano"],"O que todos veem, todos acompanham."],
+  ["Como toda reunião deveria terminar?",["Com a lista de ações: quem faz o quê até quando","Com a data da próxima reunião e nada mais","Com todo mundo concordando, mesmo sem decisão","Quando acabar o assunto, sem hora marcada"],"Sem responsáveis e prazos, a reunião se repete."]],
+ resolver:[
+  ["Esperar ter todas as informações antes de decidir é…",["Também uma decisão, muitas vezes a pior","Sempre o mais seguro","Obrigatório para qualquer líder","Sinal de coragem"],"O líder decide no tempo certo com o que tem."],
+  ["Qual sequência ajuda a decidir melhor?",["Definir o problema, levantar alternativas, ouvir os afetados, decidir e comunicar o porquê","Decidir primeiro e justificar depois","Votar sempre com a equipe toda","Copiar o que o concorrente fez"],"Método reduz o viés e aumenta a adesão."],
+  ["O que significa PDCA?",["Planejar, fazer, checar e agir","Prever, decidir, cobrar e arquivar","Pensar, dialogar, combinar e avaliar","Produzir, distribuir, controlar e auditar"],"Plan, Do, Check, Act: o ciclo da melhoria contínua."],
+  ["Para que servem os 5 porquês?",["Chegar à causa raiz de um problema, e não só ao sintoma","Encontrar o culpado","Fazer 5 reuniões sobre o problema","Justificar o atraso"],"Perguntar “por quê?” várias vezes leva à causa real."],
+  ["O problema voltou depois de corrigido. O que isso indica?",["Provavelmente só o sintoma foi tratado, não a causa raiz","Que a equipe é ruim","Que não há solução","Que o PDCA não funciona"],"Volte à análise de causa e padronize a solução."]],
+ influenciar:[
+  ["Qual é a diferença entre persuasão ética e manipulação?",["A persuasão é transparente e busca benefício para os dois lados; a manipulação esconde a intenção","Não há diferença","A manipulação é mais eficaz a longo prazo","A persuasão usa mentiras pequenas"],"Manipular destrói a confiança quando é descoberto."],
+  ["Qual destes é um princípio de influência de Robert Cialdini?",["Reciprocidade","Intimidação","Insistência sem parar","Sorte"],"Os princípios incluem reciprocidade, coerência, prova social, autoridade, afeição e escassez."],
+  ["Antes de propor uma mudança à equipe, o que ajuda a convencer?",["Mostrar o que a outra pessoa ganha com ela","Dizer que é ordem da diretoria","Falar mais alto","Mandar por e-mail sem explicação"],"As pessoas aderem ao que faz sentido para elas."],
+  ["O método de negociação de Harvard recomenda focar em…",["Interesses, não em posições","Vencer a qualquer custo","Ceder sempre para manter a paz","Esconder todas as informações"],"Entender o que cada lado realmente precisa abre opções."],
+  ["O que é a BATNA (melhor alternativa sem acordo)?",["O que você faz se a negociação não der certo","O preço máximo do produto","A primeira oferta","Um tipo de contrato"],"Conhecer sua alternativa dá segurança para não aceitar um mau acordo."]],
+ conduzir:[
+  ["Por que usar histórias numa apresentação?",["As pessoas lembram melhor de histórias do que de números soltos","Para ocupar tempo","Para evitar mostrar dados","Porque é obrigatório"],"A história dá sentido aos dados."],
+  ["Quais elementos uma boa história tem?",["Personagem, conflito e desfecho","Só números","Só uma conclusão","Piadas e efeitos visuais"],"Sem conflito, não há história."],
+  ["Segundo John Kotter, qual é o primeiro passo para liderar uma mudança?",["Criar senso de urgência","Demitir quem resiste","Mudar o organograma","Comprar um sistema novo"],"Sem entender por que mudar agora, ninguém se mexe."],
+  ["De onde costuma vir a resistência à mudança?",["Do medo de perder algo: controle, status, segurança","Da preguiça, sempre","Da falta de inteligência","Ela não existe se a ordem for clara"],"Entender o medo ajuda a tratá-lo."],
+  ["Por que buscar vitórias rápidas numa mudança?",["Elas mostram que a mudança funciona e ganham apoio","Para terminar a mudança logo","Para evitar planejar","Para culpar quem resistiu"],"Resultados visíveis cedo mantêm o ânimo."]],
+ visao:[
+  ["Qual é a diferença entre os níveis estratégico, tático e operacional?",["O estratégico escolhe o caminho, o tático organiza e o operacional executa","São a mesma coisa com nomes diferentes","O operacional decide o rumo da empresa","O tático é só para a diretoria"],"Cada nível responde a uma pergunta diferente."],
+  ["O que um líder que quer crescer deve fazer com o pensamento estratégico?",["Reservar tempo fora da rotina para pensar no médio prazo","Deixar isso só para a diretoria","Pensar só no dia de hoje","Mudar de estratégia toda semana"],"Sem tempo reservado, a urgência engole o importante."],
+  ["O que é cultura organizacional?",["Os valores e comportamentos que realmente acontecem no dia a dia","O quadro de valores na parede","A festa de fim de ano","O regulamento interno"],"Cultura é o que se faz, não o que se escreve."],
+  ["Como o líder molda a cultura da equipe?",["Pelo que tolera, cobra e celebra","Só pelos discursos","Pelo manual de conduta","Não tem como influenciar"],"Cada exceção tolerada vira regra."],
+  ["Qual é a diferença entre clima e cultura?",["Clima é como as pessoas se sentem hoje; cultura é o padrão ao longo do tempo","Não há diferença","Cultura muda toda semana; clima nunca muda","Clima é só a temperatura do escritório"],"O clima reage rápido; a cultura muda devagar."]],
+ legado:[
+  ["O que é um PDI?",["Plano de desenvolvimento individual: como a pessoa vai crescer","Processo disciplinar interno","Pagamento de desempenho individual","Planilha de indicadores"],"Feito junto com a pessoa, com ações e datas."],
+  ["Segundo o modelo 70-20-10, de onde vem a maior parte do desenvolvimento?",["Da prática e dos desafios no trabalho (70%)","De cursos e treinamentos formais (70%)","De livros (70%)","De palestras motivacionais (70%)"],"20% vem das relações e feedback; 10% de cursos."],
+  ["Por que um líder deve formar sucessores?",["Para a equipe não depender dele e para ele mesmo poder crescer","Para ser substituído e demitido","Não deve: isso enfraquece o líder","Só porque o RH obriga"],"Quem forma sucessores fica livre para assumir desafios maiores."],
+  ["O que é liderança servidora?",["Liderar colocando o crescimento das pessoas acima do status do cargo","Fazer o trabalho de todos","Nunca cobrar resultados","Obedecer a equipe em tudo"],"Servir é remover obstáculos e desenvolver, sem abrir mão de resultados."],
+  ["Qual atitude mostra liderança pelo exemplo?",["Cumprir o que promete e fazer antes de pedir","Exigir pontualidade e chegar atrasado","Cobrar uso de EPI e não usar","Falar de valores e agir diferente"],"A equipe segue o que o líder faz, não o que ele diz."]]
+};
+
+/* ---------- Estado ---------- */
+let ST=load("gl1-status",{}),DK=load("gl1-deck",{}),DI=load("gl1-diary",[]),WT=load("gl1-watched",{}),QS=load("gl1-quiz",{});
+const stOf=id=>ST[id]||"todo";
+const DAY=864e5,INT=[0,1,3,7,14];
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const due=()=>Object.keys(DK).filter(k=>TM[k]&&DK[k].due<=Date.now());
+
+/* ---------- Navegação ---------- */
+const VIEWS=[["galaxia","Galáxia"],["metodo","Método"],["glossario","Glossário"],["professores","Canais"],["trilha","Trilha"],["diario","Diário"],["ajustes","Ajustes"]];
+const navHTML=VIEWS.map(([h,n])=>`<a href="#${h}" data-v="${h}">${n}</a>`).join("");
+$("#nav").innerHTML=navHTML;$("#nav2").innerHTML=navHTML;
+let cur="galaxia";
+function show(){
+ const h=location.hash.slice(1);cur=VIEWS.some(v=>v[0]===h)?h:"galaxia";
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===cur));
+ document.querySelectorAll(".page").forEach(p=>p.style.display=p.id==="v-"+cur?"block":"none");
+ $("#side").classList.remove("open");
+ if(cur==="glossario")renderGloss();if(cur==="trilha")renderTrail();if(cur==="diario")renderDiary();if(cur==="professores")renderProfs();
+}
+addEventListener("hashchange",show);
+$("#menu").onclick=()=>$("#side").classList.toggle("open");
+
+/* ---------- Hoje ---------- */
+let focus=null;
+function renderSide(){
+ const next=SB.find(s=>stOf(s.id)==="doing")||SB.find(s=>stOf(s.id)==="todo");
+ const nv=next&&next.t.flatMap(t=>TM[t].v).find(y=>!WT[y]);
+ const d=due().length,n=Object.keys(DK).length,w=Object.keys(WT).length;
+ const c=TCL[Math.floor(today()/DAY)%TCL.length];
+ let h="";
+ if(next&&nv){const v=VD[nv];h+=`<button class="card" data-play="${nv}"><div class="k">PRÓXIMA AULA · ${esc(next.n.toUpperCase())}</div><b>${esc(v.t)}</b><span>▶ ${esc(TC[v.c].n)} · ${esc(v.d)}</span></button>`}
+ else if(next)h+=`<button class="card" data-open="s:${next.id}"><div class="k">PRÓXIMO PASSO · ${next.lv}</div><b>${esc(next.n)}</b><span>Vídeos vistos — marque a aula como concluída</span></button>`;
+ h+=`<button class="card am" id="revbtn"><div class="k">REVISÃO ESPAÇADA</div><b>${n?(d?d+" cartão"+(d>1?"s":"")+" para revisar":"Tudo em dia"):"Abra um termo para começar"}</b><span>${n} no baralho · método de Leitner</span></button>`;
+ h+=`<button class="card" data-go="metodo"><div class="k" style="color:var(--mute)">O MÉTODO</div><b>Aprender · revisar · praticar · refletir</b><span>Cerca de 25 minutos por dia + prática</span></button>`;
+ h+=`<button class="card vi" data-prof="${c.id}"><div class="k">CANAL DO DIA</div><b>${esc(c.n)}</b><span>${esc(c.ch)}</span></button>`;
+ $("#today").innerHTML=h;
+ const done=SB.filter(s=>stOf(s.id)==="done").length;
+ $("#cnt").textContent=done+"/"+SB.length+" aulas · "+w+"/"+VDL.length+" vídeos";$("#bar").style.width=(w/VDL.length*100)+"%";
+ $("#orbs").innerHTML=LV.map(l=>`<button class="orb${focus===l.id?" on":""}" data-lv="${l.id}"><em>${l.id}</em>${esc(l.n)}<span class="dots">${SB.filter(s=>s.lv===l.id).map(s=>`<i class="${{doing:"c",done:"d"}[stOf(s.id)]||""}"></i>`).join("")}</span></button>`).join("");
+ $("#revbtn").onclick=openReview;
+}
+document.addEventListener("click",e=>{
+ const pl=e.target.closest("[data-play]");if(pl){e.preventDefault();play(pl.dataset.play);return}
+ const o=e.target.closest("[data-open]");if(o){e.preventDefault();const[k,id]=o.dataset.open.split(":");if(cur!=="galaxia"&&k!=="c"&&!o.closest("#panel")&&!o.closest(".page")){location.hash="galaxia";show()}select(k,id,true);return}
+ const pf=e.target.closest("[data-prof]");if(pf){select("c",pf.dataset.prof,true);return}
+ const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;return}
+ const l=e.target.closest("[data-lv]");if(l){location.hash="galaxia";show();setFocus(l.dataset.lv)}
+});
+
+/* ---------- Player na própria página ---------- */
+const PL=$("#player");let pid=null;
+/* vídeos cujo autor desativou a incorporação (lista vazia: os 6 bloqueados foram trocados em 01/12/2026) */
+const NOEMB=new Set([]);
+function play(y){
+ const v=VD[y];if(!v)return;pid=y;
+ const ext=location.protocol==="file:"||NOEMB.has(y),wu="https://www.youtube.com/watch?v="+encodeURIComponent(y);
+ if(ext){$("#pframe").innerHTML=`<a href="${wu}" target="_blank" rel="noopener" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#fff;text-decoration:none;background:#000 url('https://i.ytimg.com/vi/${encodeURIComponent(y)}/hqdefault.jpg') center/cover"><span style="background:#c00;border-radius:14px;padding:14px 26px;font-size:28px">▶</span><span style="background:#000b;padding:6px 12px;border-radius:8px;font-size:14px">${NOEMB.has(y)?"O autor não libera este vídeo fora do YouTube.":"Aberto direto do disco: o YouTube bloqueia o player."} Clique para assistir no YouTube.</span></a>`}
+ else $("#pframe").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(y)}?autoplay=1&rel=0&modestbranding=1&hl=pt-BR" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+ $("#ptitle").textContent=v.t;$("#pch").textContent=TC[v.c].n+" · "+v.d+" · "+TM[v.term].n;
+ const others=TM[v.term].v.filter(x=>x!==y);
+ $("#pnx").innerHTML=(others.length?`Também nesta aula: ${others.map(x=>`<a href="#" data-play="${x}">${esc(VD[x].t)}</a>`).join(" · ")} · `:"")+`<a href="#" data-open="t:${v.term}" id="pterm">Ver o termo ${esc(TM[v.term].n)}</a>`;
+ $("#pyt").href="https://www.youtube.com/watch?v="+encodeURIComponent(y);updWatch();PL.style.display="flex";
+}
+function updWatch(){$("#pwatch").textContent=WT[pid]?"✓ Assistido":"Marcar como assistido";$("#pwatch").className=WT[pid]?"btn gh":"btn"}
+function closePlayer(){PL.style.display="none";$("#pframe").innerHTML="";pid=null}
+$("#pclose").onclick=closePlayer;
+$("#pwatch").onclick=()=>{if(WT[pid])delete WT[pid];else{WT[pid]=Date.now();const s=SBI[TM[VD[pid].term].sb];if(stOf(s.id)==="todo")setSt(s.id,"doing");addDeck(VD[pid].term)}save("gl1-watched",WT);updWatch();renderSide();if(sel)select(sel.k,sel.id)};
+PL.addEventListener("click",e=>{if(e.target===PL)closePlayer();if(e.target.closest("#pterm"))closePlayer()});
+
+/* ---------- Painel de detalhes ---------- */
+let sel=null;const P=$("#panel");
+const vidRow=y=>{const v=VD[y];return`<button class="vid" data-play="${y}"><span class="th"><img src="https://i.ytimg.com/vi/${encodeURIComponent(y)}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><em>${esc(v.d)}</em></span><span><b>${esc(v.t)}</b><small>${esc(TC[v.c].n)}</small>${WT[y]?'<span class="ok">✓ assistido</span>':""}</span></button>`};
+function panelTerm(t){
+ const s=SBI[t.sb],inD=!!DK[t.id],l=LV.find(x=>x.id===t.lv);
+ return`<div class="top"><span class="mono" style="font-size:11px;color:var(--mute)">TERMO · ${t.lv} ${esc(l.n.toUpperCase())} · ${esc(s.n.toUpperCase())}</span><button data-x>Fechar ✕</button></div>
+ <h2>${esc(t.n)}</h2><div class="aka">Também: ${esc(t.aka)}</div>
+ <div class="box op" style="margin-top:0"><div class="t">VIDEOAULAS · TOCAM AQUI MESMO</div>${t.v.map(vidRow).join("")}</div>
+ <h4>O QUE É</h4><p>${esc(t.what)}</p><h4>COMO FUNCIONA</h4><p>${esc(t.how)}</p><h4>COMO TREINAR</h4><p>${esc(t.train)}</p>
+ <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn${inD?" gh":""}" data-deck="${t.id}">${inD?"✓ No baralho (caixa "+DK[t.id].box+")":"Adicionar à revisão"}</button><button class="btn gh" data-open="s:${s.id}">Ver aula</button></div>`;
+}
+function panelSub(s){
+ const st=stOf(s.id),vids=s.t.flatMap(t=>TM[t].v),w=vids.filter(y=>WT[y]).length,l=LV.find(x=>x.id===s.lv);
+ return`<div class="top"><span class="mono" style="font-size:11px;color:var(--mute)">AULA · ${s.lv} ${esc(l.n.toUpperCase())} · ${esc(l.w.toUpperCase())}</span><button data-x>Fechar ✕</button></div>
+ <h2>${esc(s.n)}</h2><div class="aka">${esc(s.d)} · ${w}/${vids.length} vídeos assistidos</div>
+ <div class="seg" data-sub="${s.id}">${[["todo","A fazer"],["doing","Cursando"],["done","Concluída"]].map(([k,n])=>`<button data-s="${k}" class="${st===k?"on":""}">${n}</button>`).join("")}</div>
+ <div class="box op"><div class="t">TESTE DA AULA · ${QZ[s.id].length} QUESTÕES</div><p style="margin:6px 0 10px;color:var(--mute);font-size:14px">${QS[s.id]?`Sua melhor nota: <b style="color:${QS[s.id].b>=4?"var(--done)":"var(--amber)"}">${QS[s.id].b}/${QZ[s.id].length}</b> · última: ${QS[s.id].l}/${QZ[s.id].length}`:"Múltipla escolha sobre os termos desta aula. Acerte 4 de 5 para concluir."}</p><button class="btn" data-quiz="${s.id}">${QS[s.id]?"Refazer o teste":"Fazer o teste"}</button></div>
+ <h4>TERMOS (${s.t.length})</h4>${s.t.map(id=>`<button class="pill" data-open="t:${id}"><i></i>${esc(TM[id].n)}</button>`).join("")}
+ <div class="box op"><div class="t">VIDEOAULAS DESTA AULA</div>${vids.map(vidRow).join("")}</div>
+ <div style="margin-top:12px"><button class="btn gh" data-deckall="${s.id}">Adicionar todos os termos à revisão</button></div>`;
+}
+function panelCr(c){
+ const vs=VDL.filter(v=>v.c===c.id);
+ return`<div class="top"><span class="mono" style="font-size:11px;color:var(--mute)">CANAL · ${esc(c.ch.toUpperCase())}</span><button data-x>Fechar ✕</button></div>
+ <h2>${esc(c.n)}</h2><div class="aka">${vs.length} vídeo${vs.length>1?"s":""} nesta galáxia</div><p>${esc(c.w)}</p>
+ <div class="box op"><div class="t">VÍDEOS PARA ASSISTIR AQUI</div>${vs.map(v=>vidRow(v.y)).join("")}</div>`;
+}
+function panelCore(){
+ return`<div class="top"><span class="mono" style="font-size:11px;color:var(--mute)">NÚCLEO · O CICLO DIÁRIO</span><button data-x>Fechar ✕</button></div>
+ <h2>Aprender, revisar, praticar, refletir</h2><div class="aka">Da liderança de si mesmo à formação de novos líderes</div>
+ <p>Cada órbita é uma fase do método; os planetas são aulas, as luas são termos e as estrelas violeta são os canais. Todo vídeo toca aqui mesmo.</p>
+ <h4>COMO USAR</h4><p>1. No painel Hoje, assista à próxima aula.<br>2. Marque como assistido — o termo entra no baralho.<br>3. Aplique o “como treinar” com a equipe.<br>4. Revise os cartões vencidos e faça o teste da aula.<br>5. Escreva no Diário o que funcionou.</p>
+ <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-play="EoYYDYec8WQ">▶ Primeira aula</button><button class="btn gh" data-go="metodo">Ler o método</button></div>`;
+}
+function select(k,id,center){
+ sel={k,id};
+ P.innerHTML=k==="t"?panelTerm(TM[id]):k==="s"?panelSub(SBI[id]):k==="c"?panelCr(TC[id]):panelCore();
+ P.classList.add("open");if(center)P.scrollTop=0;
+ if(center&&cur==="galaxia")centerOn(k,id);
+}
+function closePanel(){P.classList.remove("open");sel=null}
+P.addEventListener("click",e=>{
+ if(e.target.closest("[data-x]"))return closePanel();
+ const d=e.target.closest("[data-deck]");if(d){addDeck(d.dataset.deck);select("t",d.dataset.deck)}
+ const qb=e.target.closest("[data-quiz]");if(qb){openQuiz(qb.dataset.quiz);return}
+ const a=e.target.closest("[data-deckall]");if(a){SBI[a.dataset.deckall].t.forEach(addDeck);a.textContent="✓ Adicionados"}
+ const s=e.target.closest("[data-sub] [data-s]");if(s){setSt(s.closest("[data-sub]").dataset.sub,s.dataset.s);select("s",sel.id)}
+});
+function addDeck(id){if(!DK[id]){DK[id]={box:1,due:Date.now()};save("gl1-deck",DK);renderSide()}}
+function setSt(id,s){ST[id]=s;save("gl1-status",ST);renderSide();if(cur==="trilha")renderTrail()}
+
+/* ---------- Revisão (Leitner) ---------- */
+const M=$("#modal"),DL=$("#dlg");let rq=[],flip=false;
+function openReview(){if(!Object.keys(DK).length){select("t","autoconhecimento",true);return}rq=due();M.style.display="flex";flip=false;drawCard()}
+function drawCard(){
+ if(!rq.length){DL.innerHTML=`<div class="flash"><h3>Tudo revisado</h3><p>Os cartões voltam quando estiverem perto de ser esquecidos.</p></div><div class="acts"><button class="btn" data-r="close">Fechar</button></div>`;return}
+ const t=TM[rq[0]],b=DK[t.id].box;
+ DL.innerHTML=`<div class="mono" style="font-size:11px;color:var(--mute);text-align:center">${rq.length} restante${rq.length>1?"s":""} · caixa ${b} · ${t.lv}</div>
+ <div class="flash"><h3>${esc(t.n)}</h3>${flip?`<p>${esc(t.what)}</p><p style="color:var(--mute);font-size:13px">Treino: ${esc(t.train)}</p>`:`<p style="color:var(--mute)">Explique em voz alta antes de virar.</p>`}</div>
+ <div class="acts">${flip?`<button class="btn warn" data-r="0">Errei</button><button class="btn" data-r="1">Acertei</button>`:`<button class="btn" data-r="flip">Mostrar resposta</button>`}<button class="btn gh" data-r="close">Sair</button></div>
+ <div class="boxes">${[1,2,3,4,5].map(i=>`<span style="${i===b?"color:var(--amber);border-color:var(--amber)":""}">${i}: ${Object.values(DK).filter(x=>x.box===i).length}</span>`).join("")}</div>`;
+}
+DL.addEventListener("click",e=>{
+ const r=e.target.closest("[data-r]");if(!r)return;const v=r.dataset.r;
+ if(v==="close"){M.style.display="none";renderSide();return}
+ if(v==="flip"){flip=true;return drawCard()}
+ const id=rq.shift(),c=DK[id];c.box=v==="1"?Math.min(5,c.box+1):1;c.due=v==="1"?today()+INT[c.box-1]*DAY:Date.now();
+ if(v==="0")rq.push(id);save("gl1-deck",DK);flip=false;drawCard();
+});
+M.addEventListener("click",e=>{if(e.target===M){M.style.display="none";renderSide()}});
+
+/* ---------- Teste de múltipla escolha ---------- */
+let qz=null;
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function openQuiz(id){
+ qz={id,i:0,ok:0,pick:null,qs:QZ[id].map(([p,o,x])=>({p,x,o:shuf(o.map((t,k)=>({t,c:k===0})))}))};
+ M.style.display="flex";drawQuiz();
+}
+function drawQuiz(){
+ const s=SBI[qz.id],n=qz.qs.length;
+ if(qz.i>=n){
+  const ok=qz.ok,pass=ok>=Math.ceil(n*.8),done=stOf(s.id)==="done";
+  DL.innerHTML=`<div class="flash"><div class="mono" style="font-size:11px;color:var(--mute)">TESTE · ${esc(s.n.toUpperCase())}</div><h3 style="color:${pass?"var(--done)":"var(--amber)"}">${ok}/${n}</h3><p>${pass?(ok===n?"Gabaritou! Aula dominada.":"Muito bem, aula dominada."):"Reveja os vídeos e os termos desta aula e tente de novo."}</p>${QS[s.id]?`<p style="color:var(--mute);font-size:13px">Melhor nota: ${QS[s.id].b}/${n}</p>`:""}</div>
+  <div class="acts">${pass&&!done?`<button class="btn" data-q="done">Marcar aula como concluída</button>`:""}<button class="btn${pass&&!done?" gh":""}" data-q="redo">Refazer</button><button class="btn gh" data-r="close">Fechar</button></div>`;
+  return;
+ }
+ const q=qz.qs[qz.i],a=qz.pick!==null;
+ DL.innerHTML=`<div class="mono" style="font-size:11px;color:var(--mute);text-align:center">TESTE · ${esc(s.n.toUpperCase())} · ${qz.i+1} DE ${n}</div>
+ <h3 style="font:600 19px 'Space Grotesk';margin:14px 0 12px;line-height:1.35">${esc(q.p)}</h3>
+ ${q.o.map((o,k)=>`<button class="qo${a&&o.c?" ok":""}${a&&k===qz.pick&&!o.c?" no":""}" data-qa="${k}"${a?" disabled":""}>${a&&o.c?"✓ ":a&&k===qz.pick?"✕ ":""}${esc(o.t)}</button>`).join("")}
+ ${a?`<p style="margin:12px 0 0;font-size:14px;color:${q.o[qz.pick].c?"var(--done)":"var(--rose)"}">${q.o[qz.pick].c?"Certo!":"Não foi dessa vez."} <span style="color:#c3c8d8">${esc(q.x)}</span></p>`:""}
+ <div class="acts">${a?`<button class="btn" data-q="next">${qz.i+1<n?"Próxima":"Ver resultado"}</button>`:""}<button class="btn gh" data-r="close">Sair</button></div>`;
+}
+DL.addEventListener("click",e=>{
+ if(!qz||M.style.display!=="flex")return;
+ const a=e.target.closest("[data-qa]");if(a&&qz.pick===null&&qz.i<qz.qs.length){qz.pick=+a.dataset.qa;if(qz.qs[qz.i].o[qz.pick].c)qz.ok++;return drawQuiz()}
+ const b=e.target.closest("[data-q]");if(!b)return;const v=b.dataset.q;
+ if(v==="next"){qz.i++;qz.pick=null;if(qz.i>=qz.qs.length){const o=QS[qz.id];QS[qz.id]={b:Math.max(o?o.b:0,qz.ok),l:qz.ok,ts:Date.now()};save("gl1-quiz",QS);if(sel&&sel.k==="s"&&sel.id===qz.id)select("s",qz.id);if(cur==="trilha")renderTrail()}return drawQuiz()}
+ if(v==="redo")return openQuiz(qz.id);
+ if(v==="done"){setSt(qz.id,"done");if(sel&&sel.k==="s"&&sel.id===qz.id)select("s",qz.id);return drawQuiz()}
+});
+
+/* ---------- Busca ---------- */
+const Q=$("#q"),R=$("#res");let rr=[],ri=0;
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+Q.addEventListener("input",()=>{
+ const q=norm(Q.value.trim());if(!q){R.style.display="none";return}
+ rr=[...TML.filter(t=>norm(t.n+" "+t.aka).includes(q)).map(t=>["t",t.id,t.n,"Termo · "+t.lv]),...SB.filter(s=>norm(s.n).includes(q)).map(s=>["s",s.id,s.n,"Aula · "+s.lv]),...TCL.filter(c=>norm(c.n+" "+c.ch).includes(q)).map(c=>["c",c.id,c.n,"Canal"]),...VDL.filter(v=>norm(v.t).includes(q)).map(v=>["v",v.y,v.t,"Vídeo · "+TC[v.c].n])].slice(0,10);
+ ri=0;R.innerHTML=rr.length?rr.map((r,i)=>`<button data-i="${i}" class="${i?"":"on"}">${esc(r[2])}<small>${esc(r[3])}</small></button>`).join(""):`<div style="padding:8px;color:var(--mute)">Nada encontrado</div>`;R.style.display="block";
+});
+Q.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&rr[ri])go(rr[ri]);
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();ri=(ri+(e.key==="ArrowDown"?1:rr.length-1))%Math.max(rr.length,1);R.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===ri))}
+ if(e.key==="Escape"){R.style.display="none";Q.blur()}
+});
+R.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){e.stopPropagation();go(rr[+b.dataset.i])}});
+function go(r){R.style.display="none";Q.value="";Q.blur();if(r[0]==="v")return play(r[1]);if(cur!=="galaxia"&&r[0]!=="c"){location.hash="galaxia";show()}select(r[0],r[1],true)}
+document.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();Q.focus()}
+ if(e.key==="Escape"){if(PL.style.display==="flex")closePlayer();else if(M.style.display==="flex"){M.style.display="none";renderSide()}else closePanel()}
+});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))R.style.display="none"});
+
+/* ---------- Páginas ---------- */
+let gl="Todos";
+function renderGloss(){
+ $("#gch").innerHTML=["Todos",...LV.map(l=>l.id)].map(x=>`<button class="${x===gl?"on":""}" data-g="${x}">${x==="Todos"?x:x+" "+LV.find(l=>l.id===x).n}</button>`).join("");
+ const q=norm($("#gq").value);
+ const list=TML.filter(t=>(gl==="Todos"||t.lv===gl)&&norm(t.n+t.aka+t.what).includes(q));
+ $("#glist").innerHTML=list.map(t=>`<button class="row" data-open="t:${t.id}"><span><b>${esc(t.n)}</b><small>${esc(t.aka)}</small></span><span class="tag">${t.lv}</span><span style="color:#c3c8d8;font-size:14px">${esc(t.what)}</span><span class="tag" style="color:var(--violet)">▶ ${t.v.length} vídeo${t.v.length>1?"s":""}</span></button>`).join("")||`<p style="color:var(--mute)">Nenhum termo com esse filtro.</p>`;
+}
+$("#gch").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b){gl=b.dataset.g;renderGloss()}});
+$("#gq").addEventListener("input",renderGloss);
+function renderProfs(){
+ const L=[...TCL].sort((a,b)=>VDL.filter(v=>v.c===b.id).length-VDL.filter(v=>v.c===a.id).length);
+ $("#clist").innerHTML=`<div class="grid">${L.map(c=>{const vs=VDL.filter(v=>v.c===c.id);return`<div class="cr"><div class="meta">${esc(c.ch)} · ${vs.length} vídeo${vs.length>1?"s":""}</div><h3>${esc(c.n)}</h3><p>${esc(c.w)}</p><div class="act">${vs.slice(0,3).map(v=>vidRow(v.y)).join("")}${vs.length>3?`<button class="pill" data-prof="${c.id}">Ver todas as ${vs.length}</button>`:""}</div></div>`}).join("")}</div><p class="note">Vídeos escolhidos entre os mais vistos de cada tema no YouTube em dezembro de 2026, em português (a palestra do TED é em inglês, com legenda).</p>`;
+}
+function renderTrail(){
+ $("#tlist").innerHTML=LV.map(l=>{const ss=SB.filter(s=>s.lv===l.id),d=ss.filter(s=>stOf(s.id)==="done").length;
+ return`<div class="lvcard"><div class="lvhead"><span class="tag">${l.id} · ${esc(l.w.toUpperCase())}</span><h3>${esc(l.n)}</h3><span style="color:var(--mute);font-size:13px;margin-left:auto">${d}/${ss.length} concluídas</span></div><p style="color:var(--mute);margin:4px 0 10px;font-size:14px">${esc(l.d)}</p><div class="prog"><i style="width:${d/ss.length*100}%"></i></div>
+ ${ss.map(s=>{const vids=s.t.flatMap(t=>TM[t].v),w=vids.filter(y=>WT[y]).length;return`<div class="sbj"><button data-open="s:${s.id}">${esc(s.n)} <span style="color:var(--mute);font-weight:400;font-size:13px">· ${w}/${vids.length} vídeos${QS[s.id]?` · teste ${QS[s.id].b}/${QZ[s.id].length}`:""}</span></button><div class="seg" data-sub2="${s.id}">${[["todo","A fazer"],["doing","Cursando"],["done","Concluída"]].map(([k,n])=>`<button data-s="${k}" class="${stOf(s.id)===k?"on":""}">${n}</button>`).join("")}</div></div>`}).join("")}</div>`}).join("");
+}
+$("#tlist").addEventListener("click",e=>{const b=e.target.closest("[data-sub2] [data-s]");if(b)setSt(b.closest("[data-sub2]").dataset.sub2,b.dataset.s)});
+function renderDiary(){
+ $("#dlist").innerHTML=DI.length?DI.map((d,i)=>`<div class="entry"><time>${esc(new Date(d.t).toLocaleString("pt-BR",{dateStyle:"medium",timeStyle:"short"}))}</time><p>${esc(d.x)}</p><button data-del="${i}">Apagar</button></div>`).join(""):`<p style="color:var(--mute)">Ainda não há entradas. Que tal três frases sobre a aula de hoje?</p>`;
+ try{const dr=localStorage.getItem("gl1-draft");if(dr&&!$("#dtext").value)$("#dtext").value=dr}catch(e){}
+}
+$("#dtext").addEventListener("input",e=>{try{localStorage.setItem("gl1-draft",e.target.value)}catch(_){}});
+$("#dsave").onclick=()=>{const x=$("#dtext").value.trim();if(!x)return;DI.unshift({t:Date.now(),x});save("gl1-diary",DI);$("#dtext").value="";try{localStorage.removeItem("gl1-draft")}catch(e){}renderDiary()};
+$("#dlist").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(b){DI.splice(+b.dataset.del,1);save("gl1-diary",DI);renderDiary()}});
+let armed=null;
+document.querySelectorAll("[data-reset]").forEach(b=>b.onclick=()=>{
+ const k=b.dataset.reset;if(armed!==k){armed=k;$("#rmsg").textContent="Clique de novo no mesmo botão para confirmar.";return}
+ armed=null;if(k==="st"){ST={};save("gl1-status",ST)}if(k==="dk"){DK={};save("gl1-deck",DK)}if(k==="di"){DI=[];save("gl1-diary",DI)}if(k==="wt"){WT={};save("gl1-watched",WT)}if(k==="qz"){QS={};save("gl1-quiz",QS)}
+ $("#rmsg").textContent="Pronto, dados apagados.";renderSide();
+});
+
+/* ---------- Galáxia (canvas) ---------- */
+const cv=$("#sky"),ctx=cv.getContext("2d"),stage=$("#stage");
+let W=0,H=0,dpr=1,t=0,paused=matchMedia("(prefers-reduced-motion: reduce)").matches,hover=null,hits=[];
+const RAD=[125,210,295,380,465,550,635],CRR=790;
+const view={x:0,y:0,k:.5},tv={x:0,y:0,k:.5};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const STARS=Array.from({length:260},()=>({x:rnd(),y:rnd(),r:rnd()*1.2+.2,a:rnd()*.6+.15}));
+const CRA=TCL.map((c,i)=>({c,a:i/TCL.length*Math.PI*2,j:(rnd()-.5)*50}));
+const SPD=[.05,.038,.03,.024,.019,.016,.013];
+function resize(){dpr=devicePixelRatio||1;W=stage.clientWidth;H=stage.clientHeight;cv.width=W*dpr;cv.height=H*dpr}
+new ResizeObserver(()=>{const first=!W;resize();if(first)fit()}).observe(stage);
+function fit(r){r=r||CRR+60;tv.x=0;tv.y=0;tv.k=Math.min(W,H)/(2*r+40)}
+function setFocus(id){focus=focus===id?null:id;const i=LV.findIndex(l=>l.id===focus);fit(i<0?0:RAD[i]+70);renderLvl();renderSide()}
+function renderLvl(){$("#lvl").innerHTML=`<button data-f="core" class="${focus?"":"on"}">Núcleo</button>`+LV.map(l=>`<button data-f="${l.id}" class="${focus===l.id?"on":""}">${l.id}</button>`).join("")+`<button data-f="all">Tudo</button>`}
+$("#lvl").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;const f=b.dataset.f;if(f==="core"){focus=null;fit(RAD[1]+60)}else if(f==="all"){focus=null;fit()}else return setFocus(f);renderLvl();renderSide()});
+const pos={};
+function computePos(){
+ SB.forEach(s=>{const li=LV.findIndex(l=>l.id===s.lv),grp=SB.filter(x=>x.lv===s.lv),i=grp.indexOf(s);
+  const a=i/grp.length*Math.PI*2+li*1.1+t*SPD[li];pos["s:"+s.id]={x:Math.cos(a)*RAD[li],y:Math.sin(a)*RAD[li]};
+  s.t.forEach((id,j)=>{const b=j/s.t.length*Math.PI*2+t*.35,d=28+(j%2)*9;pos["t:"+id]={x:pos["s:"+s.id].x+Math.cos(b)*d,y:pos["s:"+s.id].y+Math.sin(b)*d}})});
+ CRA.forEach(o=>{const a=o.a+t*.004,r=CRR+o.j;pos["c:"+o.c.id]={x:Math.cos(a)*r,y:Math.sin(a)*r}});
+}
+function centerOn(k,id){computePos();const p=pos[k+":"+id];if(!p)return;tv.k=Math.max(view.k,k==="c"?1.2:1.5);tv.x=p.x+(W>860?210/tv.k:0);tv.y=p.y+(W>860?0:H*.28/tv.k)}
+const SX=x=>W/2+(x-view.x)*view.k,SY=y=>H/2+(y-view.y)*view.k;
+function linked(){
+ if(!sel)return[];const L=[];
+ if(sel.k==="s"){const s=SBI[sel.id];s.t.forEach(id=>L.push(["s:"+s.id,"t:"+id]));s.cr.forEach(c=>L.push(["s:"+s.id,"c:"+c]))}
+ if(sel.k==="t"){const tm=TM[sel.id];L.push(["t:"+tm.id,"s:"+tm.sb]);tm.cr.forEach(c=>L.push(["t:"+tm.id,"c:"+c]))}
+ if(sel.k==="c")TML.filter(x=>x.cr.includes(sel.id)).forEach(x=>L.push(["c:"+sel.id,"t:"+x.id]));
+ return L;
+}
+const COL={todo:"#9aa0b5",doing:"#f5b942",done:"#3ee6c1"};
+function frame(){
+ if(!paused)t+=1/60;
+ for(const k of["x","y","k"])view[k]+=(tv[k]-view[k])*.14;
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ STARS.forEach(s=>{ctx.fillStyle=`rgba(220,225,255,${s.a})`;ctx.fillRect(((s.x*W-view.x*view.k*.04)%W+W)%W,((s.y*H-view.y*view.k*.04)%H+H)%H,s.r,s.r)});
+ const k=view.k,cx=SX(0),cy=SY(0);
+ let g=ctx.createRadialGradient(cx,cy,0,cx,cy,RAD[2]*k);g.addColorStop(0,"rgba(120,110,200,.10)");g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.textAlign="center";
+ RAD.forEach((r,i)=>{const on=!focus||focus===LV[i].id;ctx.strokeStyle=`rgba(200,210,255,${on?(focus?.28:.11):.04})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r*k,0,7);ctx.stroke();
+  if(r*k>40){ctx.fillStyle=`rgba(160,168,195,${on?.8:.25})`;ctx.font='500 10.5px "JetBrains Mono"';ctx.fillText(LV[i].id+" · "+LV[i].n.toUpperCase(),cx,cy-r*k-6)}});
+ ctx.setLineDash([2,6]);ctx.strokeStyle="rgba(169,139,250,.18)";ctx.beginPath();ctx.arc(cx,cy,CRR*k,0,7);ctx.stroke();ctx.setLineDash([]);
+ if(CRR*k>60){ctx.fillStyle="rgba(169,139,250,.7)";ctx.font='500 10.5px "JetBrains Mono"';ctx.fillText("NEBULOSA DOS CANAIS",cx,cy-(CRR+42)*k)}
+ computePos();hits=[];
+ const L=linked(),lk=new Set(L.flat());
+ ctx.lineWidth=1;L.forEach(([a,b])=>{const p=pos[a],q=pos[b];ctx.strokeStyle=b[0]==="c"||a[0]==="c"?"rgba(169,139,250,.35)":"rgba(62,230,193,.4)";ctx.beginPath();ctx.moveTo(SX(p.x),SY(p.y));ctx.lineTo(SX(q.x),SY(q.y));ctx.stroke()});
+ const sr=Math.max(30,50*k);g=ctx.createRadialGradient(cx,cy,0,cx,cy,sr);g.addColorStop(0,"#fffbea");g.addColorStop(.18,"#ffd77a");g.addColorStop(.45,"rgba(245,185,66,.35)");g.addColorStop(1,"rgba(245,185,66,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,sr,0,7);ctx.fill();
+ hits.push({k:"n",id:"core",x:cx,y:cy,r:Math.max(12,16*k)});
+ const dim=lv=>focus&&lv!==focus?.22:1,showT=k>1.15;
+ SB.forEach(s=>{const p=pos["s:"+s.id],x=SX(p.x),y=SY(p.y),a=dim(s.lv),isSel=sel&&sel.k==="s"&&sel.id===s.id,hv=hover==="s:"+s.id;
+  s.t.forEach(id=>{const q=pos["t:"+id],tx=SX(q.x),ty=SY(q.y),r=Math.max(2,2.6*k),on=lk.has("t:"+id)||(sel&&sel.k==="t"&&sel.id===id)||hover==="t:"+id,seen=TM[id].v.every(y=>WT[y]);
+   ctx.globalAlpha=a;ctx.fillStyle=on?"#9ff5e2":seen?"#3ee6c1":"#2fb597";ctx.shadowColor="#3ee6c1";ctx.shadowBlur=on?10:4;ctx.beginPath();ctx.arc(tx,ty,on?r+1.5:r,0,7);ctx.fill();ctx.shadowBlur=0;
+   hits.push({k:"t",id,x:tx,y:ty,r:Math.max(r,6)});
+   if(showT||on||isSel||hv){ctx.fillStyle="rgba(126,232,208,.9)";ctx.font='400 10.5px "JetBrains Mono"';ctx.textAlign="left";ctx.fillText(TM[id].n,tx+r+4,ty+3.5)}});
+  const r=Math.max(5,9*k);ctx.globalAlpha=a;
+  const pg=ctx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);pg.addColorStop(0,"#fff");pg.addColorStop(.35,COL[stOf(s.id)]);pg.addColorStop(1,"#20232f");ctx.fillStyle=pg;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+  if(isSel||hv||lk.has("s:"+s.id)){ctx.strokeStyle="rgba(255,255,255,.7)";ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(x,y,r+4,0,7);ctx.stroke()}
+  hits.push({k:"s",id:s.id,x,y,r:r+3});
+  ctx.fillStyle="#e6e9f2";ctx.font='500 12px Inter';ctx.textAlign="left";ctx.fillText(s.n,x+r+7,y+4);ctx.globalAlpha=1});
+ CRA.forEach(o=>{const p=pos["c:"+o.c.id],x=SX(p.x),y=SY(p.y),on=lk.has("c:"+o.c.id)||(sel&&sel.k==="c"&&sel.id===o.c.id)||hover==="c:"+o.c.id,r=Math.max(2.5,3.5*k);
+  ctx.globalAlpha=focus&&!on?.35:1;ctx.fillStyle=on?"#d6c8ff":"#a98bfa";ctx.shadowColor="#a98bfa";ctx.shadowBlur=on?14:6;ctx.beginPath();ctx.arc(x,y,on?r+2:r,0,7);ctx.fill();ctx.shadowBlur=0;
+  hits.push({k:"c",id:o.c.id,x,y,r:Math.max(r,7)});
+  if(k>.7||on){ctx.fillStyle=on?"#e3dbff":"rgba(190,175,240,.75)";ctx.font='500 11px Inter';ctx.textAlign=p.x<0?"right":"left";ctx.fillText(o.c.n,x+(p.x<0?-r-5:r+5),y+4)}ctx.globalAlpha=1});
+ requestAnimationFrame(frame);
+}
+function hitAt(x,y){let best=null,bd=1e9;for(const h of hits){const d=Math.hypot(h.x-x,h.y-y);if(d<=h.r+4&&d<bd){best=h;bd=d}}return best}
+const ptr=new Map();let drag=null,pinch=0;
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.offsetX,y:e.offsetY});drag={x:e.offsetX,y:e.offsetY,vx:tv.x,vy:tv.y,moved:false};if(ptr.size===2){const[a,b]=[...ptr.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}});
+cv.addEventListener("pointermove",e=>{
+ if(ptr.has(e.pointerId))ptr.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+ if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)zoomAt((a.x+b.x)/2,(a.y+b.y)/2,d/pinch);pinch=d;if(drag)drag.moved=true;return}
+ if(drag&&ptr.size===1){const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;if(Math.hypot(dx,dy)>4){drag.moved=true;cv.classList.add("drag")}if(drag.moved){tv.x=drag.vx-dx/view.k;tv.y=drag.vy-dy/view.k;view.x=tv.x;view.y=tv.y}return}
+ const h=hitAt(e.offsetX,e.offsetY);hover=h?h.k+":"+h.id:null;cv.style.cursor=h?"pointer":"grab";
+});
+cv.addEventListener("pointerup",e=>{ptr.delete(e.pointerId);if(ptr.size<2)pinch=0;cv.classList.remove("drag");
+ if(drag&&!drag.moved&&ptr.size===0){const h=hitAt(e.offsetX,e.offsetY);if(h)select(h.k,h.id,true);else if(sel)closePanel()}
+ if(ptr.size===0)drag=null});
+cv.addEventListener("pointercancel",e=>{ptr.delete(e.pointerId);drag=null});
+function zoomAt(x,y,f){const nk=Math.min(5,Math.max(.15,tv.k*f));const wx=tv.x+(x-W/2)/tv.k,wy=tv.y+(y-H/2)/tv.k;tv.k=nk;tv.x=wx-(x-W/2)/nk;tv.y=wy-(y-H/2)/nk}
+cv.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.offsetX,e.offsetY,Math.exp(-e.deltaY*.0015))},{passive:false});
+$("#zin").onclick=()=>zoomAt(W/2,H/2,1.35);$("#zout").onclick=()=>zoomAt(W/2,H/2,1/1.35);$("#zfit").onclick=()=>{focus=null;fit();renderLvl();renderSide()};
+function setPause(p){paused=p;$("#zpause").textContent=p?"▶":"❚❚";$("#zpause").setAttribute("aria-label",p?"Retomar":"Pausar");$("#anim").textContent=p?"Retomar órbitas":"Pausar órbitas"}
+$("#zpause").onclick=()=>setPause(!paused);$("#anim").onclick=()=>setPause(!paused);
+if(location.protocol==="file:")$("#pfile").style.display="block";setPause(paused);renderLvl();renderSide();show();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
