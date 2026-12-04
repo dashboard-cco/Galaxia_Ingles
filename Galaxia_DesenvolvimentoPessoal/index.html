@@ -141,6 +141,24 @@ textarea{width:100%;max-width:720px;min-height:130px;background:var(--bg2);borde
 .boxes{display:flex;gap:6px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .boxes span{font:500 11px "JetBrains Mono";color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
 .note{font-size:12px;color:var(--mute);margin-top:22px}
+#modal .dlg.wide{width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto}
+.dlg h4{font:500 11px "JetBrains Mono";color:var(--mute);margin:18px 0 4px}
+.dgq{font:600 19px 'Space Grotesk';margin:14px 0 12px;line-height:1.35}
+.dgp{color:#c3c8d8;font-size:13.5px;margin:0 0 4px}
+.dgscale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.dgscale button{background:#141826;border:1px solid var(--line);border-radius:10px;padding:10px 4px;color:#c3c8d8;font-size:12.5px;line-height:1.25;min-height:64px}
+.dgscale button b{display:block;font:600 20px 'Space Grotesk';color:var(--ink)}
+.dgscale button:hover,.dgscale button.on{border-color:var(--amber);color:var(--amber)}
+.qo.ns{color:var(--mute);border-style:dashed}
+.dgrow{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 64px;gap:10px;align-items:center;margin:7px 0;font-size:13.5px}
+.dgrow em{font:500 11px "JetBrains Mono";color:var(--amber);font-style:normal;margin-right:6px}
+.dgbar{position:relative;height:10px;background:#1a1e2b;border-radius:5px;overflow:hidden}
+.dgbar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}.dgbar i.was{width:3px;right:auto;background:#fff;border-radius:1px;box-shadow:0 0 0 1px #07080d}
+.dgrow b{font:500 12.5px "JetBrains Mono";text-align:right}.dgrow b small{display:block;color:var(--done);font-size:10.5px}
+.dggab{display:flex;flex-wrap:wrap;gap:6px}.dggab span{font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.dggab .ok{color:var(--done)}.dggab .no{color:var(--rose)}
+.tg-foco{color:var(--amber)}.tg-forte{color:var(--done)}
+@media(max-width:560px){.dgrow{grid-template-columns:minmax(0,1fr) 56px}.dgrow .dgbar{grid-column:1/-1;grid-row:2}.dgscale{grid-template-columns:repeat(5,minmax(0,1fr))}.dgscale button{font-size:10.5px;padding:8px 2px}}
 .cycle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 10px}
 .cycle div{background:#0f121b;border:1px solid var(--line);border-radius:12px;padding:14px}
 .cycle b{display:block;font:600 22px "Space Grotesk"}
@@ -219,6 +237,7 @@ aside nav.mob{display:none}
    </ol>
    <h2>As fases</h2>
    <table class="wk"><tr><th>Quando</th><th>Foco</th><th>Órbitas</th></tr>
+    <tr><td>Antes de começar</td><td>Aula 0: diagnóstico de 10 minutos (perfil, autoavaliação e teste). Repita no fim para ver a evolução.</td><td>Ponto de partida</td></tr>
     <tr><td>Semanas 1–2</td><td>Autoconhecimento, emoções, tempo e hábitos.</td><td>F1 Liderar a si mesmo</td></tr>
     <tr><td>Semanas 2–4</td><td>Falar em público, voz, corpo, escuta, CNV e assertividade.</td><td>F2 Comunicação</td></tr>
     <tr><td>Semanas 4–5</td><td>Líder × chefe, liderança situacional, delegar e dar feedback.</td><td>F3 Primeiros passos</td></tr>
@@ -227,15 +246,15 @@ aside nav.mob{display:none}
     <tr><td>Avançado · semanas 10–11</td><td>Persuasão ética, negociação, storytelling e gestão da mudança.</td><td>F6 Influência</td></tr>
     <tr><td>Avançado · semana 12 em diante</td><td>Estratégia, cultura, desenvolver sucessores e liderar pelo exemplo.</td><td>F7 Visão e legado</td></tr>
    </table>
-   <div style="margin-top:22px"><button class="btn" data-open="t:autoconhecimento">Começar pela primeira aula</button></div>
+   <div style="margin-top:22px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-dgo="ini">Começar pela Aula 0</button><button class="btn gh" data-open="t:autoconhecimento">Ir direto para a Aula 1</button></div>
   </div></section>
   <section class="page" id="v-glossario"><div class="wrap"><h1>Glossário</h1><p class="sub">Cada termo tem o que é, como funciona, como treinar e vídeos em português que tocam aqui mesmo.</p><input class="fld" id="gq" placeholder="Filtrar termos…"><div class="chips" id="gch"></div><div id="glist"></div></div></section>
   <section class="page" id="v-professores"><div class="wrap"><h1>Canais</h1><p class="sub">Quem ensina liderança e comunicação nos vídeos desta galáxia. Clique num vídeo para assistir sem sair da página.</p><div id="clist"></div></div></section>
-  <section class="page" id="v-trilha"><div class="wrap"><h1>Trilha</h1><p class="sub">As sete fases do método. Marque cada aula como a fazer, cursando ou concluída — os planetas mudam de cor.</p><div id="tlist"></div></div></section>
+  <section class="page" id="v-trilha"><div class="wrap"><h1>Trilha</h1><p class="sub">Comece pela Aula 0 e siga as sete fases. Marque cada aula como a fazer, cursando ou concluída — os planetas mudam de cor.</p><div id="tlist"></div></div></section>
   <section class="page" id="v-diario"><div class="wrap"><h1>Diário</h1><p class="sub">Escreva o que aprendeu hoje e o que vai aplicar com a equipe. Três linhas já fazem diferença. Fica salvo só neste navegador.</p><textarea id="dtext" placeholder="Hoje aprendi… / Amanhã vou aplicar…"></textarea><div style="margin:10px 0 8px"><button class="btn" id="dsave">Salvar entrada</button></div><div id="dlist"></div></div></section>
   <section class="page" id="v-ajustes"><div class="wrap"><h1>Ajustes</h1><p class="sub">Progresso, vídeos assistidos, notas dos testes, baralho e diário ficam no armazenamento local deste navegador.</p>
    <h2>Animação</h2><button class="btn gh" id="anim">Pausar órbitas</button>
-   <h2>Zerar dados</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn warn" data-reset="st">Zerar progresso da trilha</button><button class="btn warn" data-reset="wt">Zerar vídeos assistidos</button><button class="btn warn" data-reset="dk">Zerar baralho de revisão</button><button class="btn warn" data-reset="qz">Zerar notas dos testes</button><button class="btn warn" data-reset="di">Apagar diário</button></div><p class="note" id="rmsg"></p></div></section>
+   <h2>Zerar dados</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn warn" data-reset="st">Zerar progresso da trilha</button><button class="btn warn" data-reset="wt">Zerar vídeos assistidos</button><button class="btn warn" data-reset="dk">Zerar baralho de revisão</button><button class="btn warn" data-reset="qz">Zerar notas dos testes</button><button class="btn warn" data-reset="dg">Apagar diagnóstico</button><button class="btn warn" data-reset="di">Apagar diário</button></div><p class="note" id="rmsg"></p></div></section>
  </main>
 </div>
 <div id="panel" role="dialog" aria-label="Detalhes"></div>
@@ -489,6 +508,9 @@ function renderSide(){
  const d=due().length,n=Object.keys(DK).length,w=Object.keys(WT).length;
  const c=TCL[Math.floor(today()/DAY)%TCL.length];
  let h="";
+ const nd=SB.filter(s=>stOf(s.id)==="done").length;
+ if(!DG.ini)h+=`<button class="card am" data-dgo="ini"><div class="k">COMECE AQUI · AULA 0</div><b>Ponto de partida</b><span>Diagnóstico de 10 minutos: perfil, autoavaliação e teste rápido</span></button>`;
+ else if(nd===SB.length&&!DG.fim)h+=`<button class="card am" data-dgo="fim"><div class="k">FIM DA TRILHA · DIAGNÓSTICO FINAL</div><b>Quanto você evoluiu?</b><span>Refaça o diagnóstico e compare com o ponto de partida</span></button>`;
  if(next&&nv){const v=VD[nv];h+=`<button class="card" data-play="${nv}"><div class="k">PRÓXIMA AULA · ${esc(next.n.toUpperCase())}</div><b>${esc(v.t)}</b><span>▶ ${esc(TC[v.c].n)} · ${esc(v.d)}</span></button>`}
  else if(next)h+=`<button class="card" data-open="s:${next.id}"><div class="k">PRÓXIMO PASSO · ${next.lv}</div><b>${esc(next.n)}</b><span>Vídeos vistos — marque a aula como concluída</span></button>`;
  h+=`<button class="card am" id="revbtn"><div class="k">REVISÃO ESPAÇADA</div><b>${n?(d?d+" cartão"+(d>1?"s":"")+" para revisar":"Tudo em dia"):"Abra um termo para começar"}</b><span>${n} no baralho · método de Leitner</span></button>`;
@@ -505,6 +527,7 @@ document.addEventListener("click",e=>{
  const o=e.target.closest("[data-open]");if(o){e.preventDefault();const[k,id]=o.dataset.open.split(":");if(cur!=="galaxia"&&k!=="c"&&!o.closest("#panel")&&!o.closest(".page")){location.hash="galaxia";show()}select(k,id,true);return}
  const pf=e.target.closest("[data-prof]");if(pf){select("c",pf.dataset.prof,true);return}
  const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;return}
+ const dgo=e.target.closest("[data-dgo]");if(dgo){e.preventDefault();openDiag(dgo.dataset.dgo);return}
  const l=e.target.closest("[data-lv]");if(l){location.hash="galaxia";show();setFocus(l.dataset.lv)}
 });
 
@@ -543,6 +566,7 @@ function panelSub(s){
  const st=stOf(s.id),vids=s.t.flatMap(t=>TM[t].v),w=vids.filter(y=>WT[y]).length,l=LV.find(x=>x.id===s.lv);
  return`<div class="top"><span class="mono" style="font-size:11px;color:var(--mute)">AULA · ${s.lv} ${esc(l.n.toUpperCase())} · ${esc(l.w.toUpperCase())}</span><button data-x>Fechar ✕</button></div>
  <h2>${esc(s.n)}</h2><div class="aka">${esc(s.d)} · ${w}/${vids.length} vídeos assistidos</div>
+ ${dgLast()?{forte:`<div class="box" style="border-color:#0f3229"><div class="t" style="color:var(--done)">PONTO FORTE NO DIAGNÓSTICO</div><p style="margin:4px 0 0;font-size:14px">Você já vai bem aqui. Se quiser acelerar, faça o teste da aula direto e, se passar, siga em frente.</p></div>`,foco:`<div class="box" style="border-color:#3a2c10"><div class="t" style="color:var(--amber)">FOCO DO SEU DIAGNÓSTICO</div><p style="margin:4px 0 0;font-size:14px">Esta é uma das suas prioridades: assista a todos os vídeos e faça os exercícios com calma.</p></div>`}[dgCat(dgLast(),s.id)]||"":""}
  <div class="seg" data-sub="${s.id}">${[["todo","A fazer"],["doing","Cursando"],["done","Concluída"]].map(([k,n])=>`<button data-s="${k}" class="${st===k?"on":""}">${n}</button>`).join("")}</div>
  <div class="box op"><div class="t">TESTE DA AULA · ${QZ[s.id].length} QUESTÕES</div><p style="margin:6px 0 10px;color:var(--mute);font-size:14px">${QS[s.id]?`Sua melhor nota: <b style="color:${QS[s.id].b>=4?"var(--done)":"var(--amber)"}">${QS[s.id].b}/${QZ[s.id].length}</b> · última: ${QS[s.id].l}/${QZ[s.id].length}`:"Múltipla escolha sobre os termos desta aula. Acerte 4 de 5 para concluir."}</p><button class="btn" data-quiz="${s.id}">${QS[s.id]?"Refazer o teste":"Fazer o teste"}</button></div>
  <h4>TERMOS (${s.t.length})</h4>${s.t.map(id=>`<button class="pill" data-open="t:${id}"><i></i>${esc(TM[id].n)}</button>`).join("")}
@@ -560,7 +584,7 @@ function panelCore(){
  <h2>Aprender, revisar, praticar, refletir</h2><div class="aka">Da liderança de si mesmo à formação de novos líderes</div>
  <p>Cada órbita é uma fase do método; os planetas são aulas, as luas são termos e as estrelas violeta são os canais. Todo vídeo toca aqui mesmo.</p>
  <h4>COMO USAR</h4><p>1. No painel Hoje, assista à próxima aula.<br>2. Marque como assistido — o termo entra no baralho.<br>3. Aplique o “como treinar” com a equipe.<br>4. Revise os cartões vencidos e faça o teste da aula.<br>5. Escreva no Diário o que funcionou.</p>
- <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-play="EoYYDYec8WQ">▶ Primeira aula</button><button class="btn gh" data-go="metodo">Ler o método</button></div>`;
+ <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-dgo="${DG.ini?"ver":"ini"}">${DG.ini?"Meu diagnóstico":"Aula 0 · Ponto de partida"}</button><button class="btn gh" data-play="EoYYDYec8WQ">▶ Primeira aula</button><button class="btn gh" data-go="metodo">Ler o método</button></div>`;
 }
 function select(k,id,center){
  sel={k,id};
@@ -582,7 +606,7 @@ function setSt(id,s){ST[id]=s;save("gl1-status",ST);renderSide();if(cur==="trilh
 /* ---------- Revisão (Leitner) ---------- */
 const M=$("#modal"),DL=$("#dlg");let rq=[],flip=false;
 function openReview(){if(!Object.keys(DK).length){select("t","autoconhecimento",true);return}rq=due();M.style.display="flex";flip=false;drawCard()}
-function drawCard(){
+function drawCard(){DL.classList.remove("wide");dg=null;
  if(!rq.length){DL.innerHTML=`<div class="flash"><h3>Tudo revisado</h3><p>Os cartões voltam quando estiverem perto de ser esquecidos.</p></div><div class="acts"><button class="btn" data-r="close">Fechar</button></div>`;return}
  const t=TM[rq[0]],b=DK[t.id].box;
  DL.innerHTML=`<div class="mono" style="font-size:11px;color:var(--mute);text-align:center">${rq.length} restante${rq.length>1?"s":""} · caixa ${b} · ${t.lv}</div>
@@ -606,7 +630,7 @@ function openQuiz(id){
  qz={id,i:0,ok:0,pick:null,qs:QZ[id].map(([p,o,x])=>({p,x,o:shuf(o.map((t,k)=>({t,c:k===0})))}))};
  M.style.display="flex";drawQuiz();
 }
-function drawQuiz(){
+function drawQuiz(){DL.classList.remove("wide");dg=null;
  const s=SBI[qz.id],n=qz.qs.length;
  if(qz.i>=n){
   const ok=qz.ok,pass=ok>=Math.ceil(n*.8),done=stOf(s.id)==="done";
@@ -629,6 +653,111 @@ DL.addEventListener("click",e=>{
  if(v==="redo")return openQuiz(qz.id);
  if(v==="done"){setSt(qz.id,"done");if(sel&&sel.k==="s"&&sel.id===qz.id)select("s",qz.id);return drawQuiz()}
 });
+
+/* ---------- Ponto de partida (diagnóstico: Aula 0) ---------- */
+const DGP=[
+ ["m","Em que momento da liderança você está?",[["pre","Ainda não lidero e quero me preparar"],["novo","Virei líder há pouco tempo (menos de 1 ano)"],["exp","Já lidero há mais tempo e quero melhorar"],["lid","Lidero outros líderes"]]],
+ ["e","Quantas pessoas você lidera hoje?",[["0","Nenhuma"],["5","De 1 a 5"],["15","De 6 a 15"],["16","Mais de 15"]]],
+ ["t","Quanto tempo por dia você pode dedicar ao curso?",[["10","Cerca de 10 minutos"],["25","Cerca de 25 minutos"],["45","45 minutos ou mais"]]]];
+const DGS={
+ conhecer:"Sei dizer quais são meus pontos fortes e fracos e como eu reajo sob pressão.",
+ autogestao:"Consigo controlar minhas emoções e organizar meu tempo, mesmo em dias de crise.",
+ falarbem:"Falo em reuniões ou em público com clareza e segurança.",
+ comunicar:"Escuto até o fim antes de responder e consigo discordar sem atacar a pessoa.",
+ serlider:"Ajusto meu jeito de liderar à experiência de cada pessoa.",
+ delegarfb:"Delego tarefas com clareza e dou feedback, inclusive o difícil, na hora certa.",
+ motivar:"Sei o que motiva cada pessoa da equipe e reconheço o bom trabalho.",
+ confianca:"A equipe me conta erros e problemas sem medo, e eu resolvo conflitos de frente.",
+ metas:"Defino metas claras e acompanho os resultados com indicadores.",
+ resolver:"Conduzo reuniões objetivas e tomo decisões buscando a causa real dos problemas.",
+ influenciar:"Consigo convencer e negociar sem impor, chegando a acordos bons para os dois lados.",
+ conduzir:"Sei contar uma história que engaja e conduzir a equipe por uma mudança.",
+ visao:"Penso no médio prazo e sei que meu exemplo forma a cultura da equipe.",
+ legado:"Estou preparando pessoas para crescer e, um dia, ocupar o meu lugar."};
+const DGE=["Nunca","Raramente","Às vezes","Quase sempre","Sempre"];
+const DGM={
+ pre:"Siga a ordem das fases: F1 e F2 são a base e dá para praticar mesmo sem equipe — em reuniões, com colegas e em casa. Nos exercícios que pedem uma equipe, pense em como faria e anote no Diário.",
+ novo:"O primeiro ano costuma pesar mais em delegar e dar feedback (F3). Siga a ordem, mas reserve tempo extra para essa fase e aplique cada exercício com a equipe na mesma semana.",
+ exp:"Você pode acelerar o que já domina: nas aulas marcadas como ponto forte, faça o teste direto e, se passar, siga em frente. Gaste o tempo nas aulas de foco.",
+ lid:"Faça sua trilha e use as fases F6 e F7 — principalmente a aula Formar líderes — para desenvolver os líderes da sua equipe. Vale aplicar este mesmo diagnóstico com eles."};
+const DGT={"10":"Com 10 minutos por dia, conte com cerca de uma aula por semana: a trilha completa leva uns 4 meses.","25":"Com 25 minutos por dia, dá para fazer uma ou duas aulas por semana: a trilha completa leva uns 3 meses.","45":"Com 45 minutos ou mais por dia, dá para fazer duas a três aulas por semana: a trilha completa leva umas 6 semanas."};
+let DG=load("gl1-diag",{}),dg=null;
+const dgSc=(r,id)=>((r.self[id]||1)-1)/4*.5+(r.know[id]?.5:0);
+const dgCat=(r,id)=>{const s=dgSc(r,id);return s>=.75?"forte":s<.45?"foco":"dev"};
+const dgLast=()=>DG.fim||DG.ini;
+function openDiag(mode){
+ if(mode==="ver"){if(!dgLast())return openDiag("ini");dg={mode:"ver"};M.style.display="flex";return drawDiag()}
+ dg={mode,step:mode==="fim"&&DG.ini?"s":"intro",i:0,perfil:mode==="fim"&&DG.ini?{...DG.ini.perfil}:{},self:{},know:{},
+  qs:SB.map(s=>{const q=QZ[s.id][Math.floor(Math.random()*QZ[s.id].length)];return{id:s.id,p:q[0],o:[...shuf(q[1].map((t,k)=>({t,c:k===0}))),{t:"Não sei",c:false,ns:true}]}})};
+ M.style.display="flex";drawDiag();
+}
+function dgHead(t,i,n){return`<div class="mono" style="font-size:11px;color:var(--mute);text-align:center">AULA 0 · PONTO DE PARTIDA · ${t}${n?` · ${i+1} DE ${n}`:""}</div>${n?`<div class="prog" style="margin:10px 0 0"><i style="width:${(i/n*100).toFixed(1)}%"></i></div>`:""}`}
+function drawDiag(){
+ DL.classList.add("wide");
+ if(dg.mode==="ver"){DL.innerHTML=dgResult(dgLast(),DG.fim?DG.ini:null);return}
+ const fim=dg.mode==="fim";
+ if(dg.step==="intro"){
+  DL.innerHTML=`${dgHead(fim?"DIAGNÓSTICO FINAL":"ANTES DA PRIMEIRA ÓRBITA")}
+  <h3 style="font:600 24px 'Space Grotesk';margin:14px 0 8px">${fim?"Quanto você evoluiu?":"De onde você está partindo?"}</h3>
+  <p style="color:#c3c8d8;margin:0 0 10px">Esta é a primeira aula do curso. Em cerca de 10 minutos você responde três etapas, e a galáxia monta o seu mapa: onde você já é forte, onde focar e em que ritmo seguir.</p>
+  <ol style="color:#c3c8d8;padding-left:20px;margin:0 0 10px;font-size:15px"><li><b style="color:var(--ink)">Perfil</b> — 3 perguntas sobre seu momento e seu tempo.</li><li><b style="color:var(--ink)">Autoavaliação</b> — 14 frases: com que frequência isso acontece com você?</li><li><b style="color:var(--ink)">Conhecimento</b> — 14 questões rápidas, uma de cada aula.</li></ol>
+  <p style="color:var(--mute);font-size:13.5px;margin:0">Não é prova e ninguém reprova. Responda pensando no que você faz hoje, não no que gostaria de fazer. Se não souber uma questão, marque “Não sei” — chutar atrapalha o diagnóstico. No fim do curso, você refaz para ver a evolução.</p>
+  <div class="acts"><button class="btn" data-dg="go">Começar</button><button class="btn gh" data-r="close">Depois</button></div>`;return}
+ if(dg.step==="p"){
+  const[k,p,ops]=DGP[dg.i];
+  DL.innerHTML=`${dgHead("1 · PERFIL",dg.i,DGP.length)}<h3 class="dgq">${esc(p)}</h3>${ops.map(([v,t])=>`<button class="qo${dg.perfil[k]===v?" ok":""}" data-dga="${v}">${esc(t)}</button>`).join("")}
+  <div class="acts">${dg.i?`<button class="btn gh" data-dg="back">Voltar</button>`:""}<button class="btn gh" data-r="close">Sair</button></div>`;return}
+ if(dg.step==="s"){
+  const s=SB[dg.i];
+  DL.innerHTML=`${dgHead("2 · AUTOAVALIAÇÃO",dg.i,SB.length)}<div class="tag" style="margin-top:16px;color:var(--amber)">${s.lv} · ${esc(s.n.toUpperCase())}</div><h3 class="dgq" style="margin-top:6px">${esc(DGS[s.id])}</h3>
+  <div class="dgscale">${DGE.map((t,k)=>`<button class="${dg.self[s.id]===k+1?"on":""}" data-dga="${k+1}"><b>${k+1}</b>${t}</button>`).join("")}</div>
+  <div class="acts">${dg.i||!fim?`<button class="btn gh" data-dg="back">Voltar</button>`:""}<button class="btn gh" data-r="close">Sair</button></div>`;return}
+ if(dg.step==="k"){
+  const q=dg.qs[dg.i];
+  DL.innerHTML=`${dgHead("3 · CONHECIMENTO",dg.i,dg.qs.length)}<div class="tag" style="margin-top:16px">${SBI[q.id].lv} · ${esc(SBI[q.id].n.toUpperCase())}</div><h3 class="dgq" style="margin-top:6px">${esc(q.p)}</h3>
+  ${q.o.map((o,k)=>`<button class="qo${o.ns?" ns":""}" data-dga="${k}">${esc(o.t)}</button>`).join("")}
+  <p style="color:var(--mute);font-size:13px;margin:10px 0 0">O gabarito aparece no fim, junto com o seu mapa.</p>
+  <div class="acts"><button class="btn gh" data-dg="back">Voltar</button><button class="btn gh" data-r="close">Sair</button></div>`;return}
+}
+function dgBars(r,b){
+ return LV.map(l=>{const ss=SB.filter(s=>s.lv===l.id),v=ss.reduce((a,s)=>a+dgSc(r,s.id),0)/ss.length,bv=b?ss.reduce((a,s)=>a+dgSc(b,s.id),0)/ss.length:null,c=v>=.75?"var(--done)":v<.45?"var(--amber)":"#8fa2ff";
+  return`<div class="dgrow"><span><em>${l.id}</em>${esc(l.n)}</span><div class="dgbar"><i style="width:${v*100}%;background:${c}"></i>${b?`<i class="was" style="left:calc(${bv*100}% - 1px)"></i>`:""}</div><b>${Math.round(v*100)}%${b?`<small>${v-bv>=0?"+":""}${Math.round((v-bv)*100)}</small>`:""}</b></div>`}).join("");
+}
+function dgResult(r,b){
+ const ids=SB.map(s=>s.id),foco=ids.filter(id=>dgCat(r,id)==="foco").sort((a,c)=>dgSc(r,a)-dgSc(r,c)),forte=ids.filter(id=>dgCat(r,id)==="forte"),cego=ids.filter(id=>r.self[id]>=4&&!r.know[id]);
+ const kn=ids.filter(id=>r.know[id]).length,pill=id=>`<button class="pill" data-open="s:${id}"><i></i>${esc(SBI[id].n)}</button>`;
+ const tot=Math.round(ids.reduce((a,id)=>a+dgSc(r,id),0)/ids.length*100),btot=b?Math.round(ids.reduce((a,id)=>a+dgSc(b,id),0)/ids.length*100):0;
+ return`${dgHead(b?"DIAGNÓSTICO FINAL":"SEU MAPA")}
+ <h3 style="font:600 24px 'Space Grotesk';margin:14px 0 4px">${b?"Sua evolução":"Seu ponto de partida"}</h3>
+ <p style="color:var(--mute);font-size:13.5px;margin:0 0 14px">${new Date(r.ts).toLocaleDateString("pt-BR")} · índice geral <b style="color:var(--ink)">${tot}%</b>${b?` (antes: ${btot}%)`:""} · conhecimento ${kn}/${ids.length} · metade do índice vem da autoavaliação e metade do teste</p>
+ ${dgBars(r,b)}
+ ${b?`<p class="note" style="margin-top:6px">O traço branco em cada barra mostra onde você estava no diagnóstico inicial.</p>`:""}
+ ${!b&&r.perfil.m?`<div class="box op"><div class="t">COMO SEGUIR</div><p style="margin:6px 0 0;font-size:14.5px">${esc(DGM[r.perfil.m])} ${esc(DGT[r.perfil.t]||"")}</p></div>`:""}
+ ${foco.length?`<h4>${b?"AINDA PEDEM ATENÇÃO":"SEU FOCO"} (${foco.length})</h4><p class="dgp">Aulas com índice mais baixo. Assista a todos os vídeos e faça os exercícios com calma.</p>${foco.map(pill).join("")}`:""}
+ ${forte.length?`<h4>${b?"PONTOS FORTES":"PODE ACELERAR"} (${forte.length})</h4><p class="dgp">${b?"Aulas em que você está bem na autoavaliação e no teste.":"Você já vai bem aqui: faça o teste da aula direto e, se passar, siga em frente."}</p>${forte.map(pill).join("")}`:""}
+ ${cego.length?`<h4>PONTOS CEGOS (${cego.length})</h4><p class="dgp">Você se deu nota 4 ou 5, mas errou a questão. Vale conferir se o que você faz bate com o que a aula ensina.</p>${cego.map(pill).join("")}`:""}
+ <h4>GABARITO DO TESTE</h4><div class="dggab">${ids.map(id=>`<span class="${r.know[id]?"ok":"no"}">${r.know[id]?"✓":"✕"} ${esc(SBI[id].n)}</span>`).join("")}</div>
+ <div class="acts">${b?"":`<button class="btn" data-open="s:${foco[0]&&r.perfil.m==="exp"?foco[0]:"conhecer"}">${foco[0]&&r.perfil.m==="exp"?"Ir para o primeiro foco":"Começar a Aula 1"}</button>`}<button class="btn gh" data-r="close">Fechar</button></div>`;
+}
+function dgFinish(){
+ const r={ts:Date.now(),perfil:dg.perfil,self:dg.self,know:dg.know};
+ if(dg.mode==="fim")DG.fim=r;else{DG.ini=r;delete DG.fim}
+ save("gl1-diag",DG);dg={mode:"ver"};drawDiag();renderSide();if(cur==="trilha")renderTrail();if(sel)select(sel.k,sel.id);
+}
+DL.addEventListener("click",e=>{
+ if(!dg||dg.mode==="ver"||M.style.display!=="flex")return;
+ const g=e.target.closest("[data-dg]");
+ if(g){const v=g.dataset.dg;
+  if(v==="go"){dg.step=dg.mode==="fim"&&DG.ini?"s":"p";dg.i=0}
+  if(v==="back"){if(dg.i>0)dg.i--;else if(dg.step==="k"){dg.step="s";dg.i=SB.length-1}else if(dg.step==="s"&&dg.mode!=="fim"){dg.step="p";dg.i=DGP.length-1}}
+  return drawDiag()}
+ const a=e.target.closest("[data-dga]");if(!a)return;const v=a.dataset.dga;
+ if(dg.step==="p"){dg.perfil[DGP[dg.i][0]]=v;if(++dg.i>=DGP.length){dg.step="s";dg.i=0}}
+ else if(dg.step==="s"){dg.self[SB[dg.i].id]=+v;if(++dg.i>=SB.length){dg.step="k";dg.i=0}}
+ else if(dg.step==="k"){const q=dg.qs[dg.i];dg.know[q.id]=q.o[+v].c?1:0;if(++dg.i>=dg.qs.length)return dgFinish()}
+ drawDiag();
+});
+DL.addEventListener("click",e=>{if(dg&&e.target.closest("[data-open]")){M.style.display="none";renderSide()}});
 
 /* ---------- Busca ---------- */
 const Q=$("#q"),R=$("#res");let rr=[],ri=0;
@@ -666,9 +795,12 @@ function renderProfs(){
  $("#clist").innerHTML=`<div class="grid">${L.map(c=>{const vs=VDL.filter(v=>v.c===c.id);return`<div class="cr"><div class="meta">${esc(c.ch)} · ${vs.length} vídeo${vs.length>1?"s":""}</div><h3>${esc(c.n)}</h3><p>${esc(c.w)}</p><div class="act">${vs.slice(0,3).map(v=>vidRow(v.y)).join("")}${vs.length>3?`<button class="pill" data-prof="${c.id}">Ver todas as ${vs.length}</button>`:""}</div></div>`}).join("")}</div><p class="note">Vídeos escolhidos entre os mais vistos de cada tema no YouTube em dezembro de 2026, em português (a palestra do TED é em inglês, com legenda).</p>`;
 }
 function renderTrail(){
- $("#tlist").innerHTML=LV.map(l=>{const ss=SB.filter(s=>s.lv===l.id),d=ss.filter(s=>stOf(s.id)==="done").length;
+ const r0=dgLast(),nd=SB.filter(s=>stOf(s.id)==="done").length;
+ const c0=`<div class="lvcard" style="border-color:#3a2c10"><div class="lvhead"><span class="tag" style="color:var(--amber)">AULA 0 · ANTES DE COMEÇAR</span><h3>Ponto de partida</h3><span style="color:var(--mute);font-size:13px;margin-left:auto">${DG.fim?"inicial e final feitos":DG.ini?"feito em "+new Date(DG.ini.ts).toLocaleDateString("pt-BR"):"a fazer"}</span></div><p style="color:var(--mute);margin:4px 0 10px;font-size:14px">Diagnóstico de 10 minutos — perfil, autoavaliação e teste rápido — que mostra onde focar e o que dá para acelerar. No fim da trilha, refaça para medir a evolução.</p><div style="display:flex;gap:8px;flex-wrap:wrap">${DG.ini?`<button class="btn" data-dgo="ver">${DG.fim?"Ver minha evolução":"Ver meu mapa"}</button><button class="btn gh" data-dgo="fim">Diagnóstico final${nd<SB.length?" ("+nd+"/"+SB.length+" aulas)":""}</button><button class="btn gh" data-dgo="ini">Refazer do zero</button>`:`<button class="btn" data-dgo="ini">Fazer o diagnóstico</button>`}</div></div>`;
+ const tg=id=>{if(!r0)return"";const c=dgCat(r0,id);return c==="foco"?' · <span class="tg-foco">foco</span>':c==="forte"?' · <span class="tg-forte">ponto forte</span>':""};
+ $("#tlist").innerHTML=c0+LV.map(l=>{const ss=SB.filter(s=>s.lv===l.id),d=ss.filter(s=>stOf(s.id)==="done").length;
  return`<div class="lvcard"><div class="lvhead"><span class="tag">${l.id} · ${esc(l.w.toUpperCase())}</span><h3>${esc(l.n)}</h3><span style="color:var(--mute);font-size:13px;margin-left:auto">${d}/${ss.length} concluídas</span></div><p style="color:var(--mute);margin:4px 0 10px;font-size:14px">${esc(l.d)}</p><div class="prog"><i style="width:${d/ss.length*100}%"></i></div>
- ${ss.map(s=>{const vids=s.t.flatMap(t=>TM[t].v),w=vids.filter(y=>WT[y]).length;return`<div class="sbj"><button data-open="s:${s.id}">${esc(s.n)} <span style="color:var(--mute);font-weight:400;font-size:13px">· ${w}/${vids.length} vídeos${QS[s.id]?` · teste ${QS[s.id].b}/${QZ[s.id].length}`:""}</span></button><div class="seg" data-sub2="${s.id}">${[["todo","A fazer"],["doing","Cursando"],["done","Concluída"]].map(([k,n])=>`<button data-s="${k}" class="${stOf(s.id)===k?"on":""}">${n}</button>`).join("")}</div></div>`}).join("")}</div>`}).join("");
+ ${ss.map(s=>{const vids=s.t.flatMap(t=>TM[t].v),w=vids.filter(y=>WT[y]).length;return`<div class="sbj"><button data-open="s:${s.id}">${esc(s.n)} <span style="color:var(--mute);font-weight:400;font-size:13px">· ${w}/${vids.length} vídeos${QS[s.id]?` · teste ${QS[s.id].b}/${QZ[s.id].length}`:""}${tg(s.id)}</span></button><div class="seg" data-sub2="${s.id}">${[["todo","A fazer"],["doing","Cursando"],["done","Concluída"]].map(([k,n])=>`<button data-s="${k}" class="${stOf(s.id)===k?"on":""}">${n}</button>`).join("")}</div></div>`}).join("")}</div>`}).join("");
 }
 $("#tlist").addEventListener("click",e=>{const b=e.target.closest("[data-sub2] [data-s]");if(b)setSt(b.closest("[data-sub2]").dataset.sub2,b.dataset.s)});
 function renderDiary(){
@@ -681,7 +813,7 @@ $("#dlist").addEventListener("click",e=>{const b=e.target.closest("[data-del]");
 let armed=null;
 document.querySelectorAll("[data-reset]").forEach(b=>b.onclick=()=>{
  const k=b.dataset.reset;if(armed!==k){armed=k;$("#rmsg").textContent="Clique de novo no mesmo botão para confirmar.";return}
- armed=null;if(k==="st"){ST={};save("gl1-status",ST)}if(k==="dk"){DK={};save("gl1-deck",DK)}if(k==="di"){DI=[];save("gl1-diary",DI)}if(k==="wt"){WT={};save("gl1-watched",WT)}if(k==="qz"){QS={};save("gl1-quiz",QS)}
+ armed=null;if(k==="st"){ST={};save("gl1-status",ST)}if(k==="dk"){DK={};save("gl1-deck",DK)}if(k==="di"){DI=[];save("gl1-diary",DI)}if(k==="wt"){WT={};save("gl1-watched",WT)}if(k==="qz"){QS={};save("gl1-quiz",QS)}if(k==="dg"){DG={};save("gl1-diag",DG)}
  $("#rmsg").textContent="Pronto, dados apagados.";renderSide();
 });
 
